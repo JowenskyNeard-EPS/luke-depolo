@@ -1,12 +1,7 @@
 /*
-  Base styles only. Colors, type and spacing come from the generated
-  tokens in src/styles once the token pipeline exists (task 2).
-  Until then, system colors keep light and dark mode readable.
+  Base styles. Every value comes from src/styles/tokens.css.
+  Dark is the default theme. Set data-theme="light" on <html> for the light theme.
 */
-
-:root {
-  color-scheme: light dark;
-}
 
 *,
 *::before,
@@ -22,13 +17,20 @@ body {
 }
 
 body {
-  background: Canvas;
-  color: CanvasText;
-  font-family: system-ui, sans-serif;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
   -webkit-font-smoothing: antialiased;
 }
 
 img {
   display: block;
   max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
