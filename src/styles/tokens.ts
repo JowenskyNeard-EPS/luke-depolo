@@ -82,8 +82,13 @@ export const tokens = {
     "8": "6rem"
   },
   "font-family": {
-    "body": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
-    "display": "\"Helvetica Neue\", Arial, sans-serif"
+    "body": "var(--font-switzer), system-ui, sans-serif",
+    "display": "var(--font-tanker), Impact, sans-serif"
+  },
+  "font-weight": {
+    "regular": "400",
+    "medium": "500",
+    "bold": "700"
   },
   "font-size": {
     "small": "0.875rem",

@@ -18,6 +18,7 @@ Status: [x] done · [ ] to do · [~] in progress · [?] open decision
 - luke-images/ (reference) is not committed. Optimized web copies go in public/works/.
 - Content integrity: never invent titles, sizes, prices, bios or quotes. Copies of master works are labeled as copies.
 - Themes: dark is the default. Light theme with data-theme="light" on <html>.
+- Fonts: Fontshare files are in the private repo. Remove src/app/fonts/ before the repo ever becomes public.
 - Performance: text visible before WebGL. First Load JS under 180 kB gzip, without the 3D chunk. Lighthouse 95+ on mobile.
 
 ## Phase 0: Reference
@@ -28,7 +29,7 @@ Status: [x] done · [ ] to do · [~] in progress · [?] open decision
 ## Phase 1: Foundation
 - [x] T1 Project setup: Next.js, folders, Text atom, typecheck, lint
 - [x] T2 Tokens: OKLCH source (tokens/tokens.json), generator for CSS (sRGB fallback) and TS, checks for drift, gamut, contrast (4.5:1 text, 3:1 UI, both themes) and raw colors in src CSS, 7 generator tests. Palette sampled from the paintings (MVP, can change).
-- [ ] T2b Fonts: pick display and body fonts (licenses checked), add as tokens
+- [x] T2b Fonts: Tanker (titles) and Switzer (body) from Fontshare, through next/font/local, added as tokens
 - [ ] T3 Content: typed schema for works, optimized images in public/works/, image checks (alt text, set size, file size cap, format)
 - [ ] T4 CI on GitHub Actions: typecheck, lint, tokens:check, build, Playwright screenshots (pinned Docker image, WebGL replaced by poster), axe in both themes, Lighthouse budgets, one load test for each work page
 
@@ -71,3 +72,4 @@ Status: [x] done · [ ] to do · [~] in progress · [?] open decision
 - 2026-12-24: Private repo created: github.com/JowenskyNeard-EPS/luke-depolo. Agents must not add Co-authored-by trailers.
 - 2026-12-24: Rule added: changes go through PRs, never directly into main.
 - 2026-12-24: T2 tokens done. Dark default theme. Fonts moved to T2b.
+- 2026-12-24: T2b fonts done: Tanker and Switzer.
