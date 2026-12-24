@@ -1,0 +1,9 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  background: var(--color-background);
+}
+
+.canvas {
+  touch-action: none;
+}
