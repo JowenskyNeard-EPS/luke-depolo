@@ -29,7 +29,7 @@ const COLOR_SCHEMES = {
 };
 
 // Groups that are not colors become plain CSS variables, for example --space-3.
-const PLAIN_GROUPS = ["space", "font-family", "font-size", "line-height", "radius", "duration", "easing"];
+const PLAIN_GROUPS = ["space", "font-family", "font-weight", "font-size", "line-height", "radius", "duration", "easing"];
 
 function themeColor(tokens, themeName, roleName) {
   const paletteName = tokens.themes[themeName][roleName];
