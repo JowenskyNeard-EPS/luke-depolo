@@ -14,4 +14,4 @@ Showroom site for the painter Luke DePolo. Next.js (App Router), TypeScript, CSS
 - `tokens/`, `scripts/`: design tokens and their generator and checks
 - `tests/`: CI tests
 - `public/works/`: web copies of the works
-- `luke-images/`, `tools/`: reference images and the download script (luke-images is not committed)
+- `luke-images/`, `tools/`: reference images and the scrape scripts. Neither is committed.

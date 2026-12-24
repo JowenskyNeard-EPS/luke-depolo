@@ -48,4 +48,4 @@ flowchart LR
 | `npm run tokens:check` | Run the quality gate |
 | `npm test` | Run the tests |
 
-The one-time image download script is in `tools/`, not here.
+The scrape scripts are in `tools/`, which is not in the repo.
