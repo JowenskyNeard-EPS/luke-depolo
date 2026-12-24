@@ -12,10 +12,12 @@ Items to confirm with Luke. Text on the site is copied exactly from his old site
 | portfolio | Vilidian | ? |
 | drawing copy | Josepe de Ribera | Jusepe de Ribera |
 
+## Decided
+- Alt text uses the title and the kind of work, for example "Comfort", a painting by Luke DePolo. No descriptions.
+- The works from the paintings page stay without years.
+- Only works with a price are for sale. Portfolio and drawings works have no price, and the site shows none.
+
 ## Questions
-- Alt text is factual only (title and kind of work). Can Luke describe what key works show, or approve short descriptions?
-- The paintings page has no years. Does he have them?
-- The portfolio and drawings pages have no prices. Are those works for sale?
 - 20 drawings have no size.
 - Two works are NFS: "Waiting" and "The Fisherman".
 - Where do the nudes go (about 10 works)?
