@@ -61,6 +61,8 @@ Never invent titles, sizes, prices, bios, press or quotes. Use only what is in s
 ### Boundaries
 - Never commit, stage, push or switch branches unless the task says so. The owner reviews and commits.
 - Commits never get a Co-authored-by line or any AI trailer.
+- All changes go through a branch and a pull request. Never commit or push directly to main. Never merge a PR; the owner merges.
+- Each PR gets a short, plain description: what was wrong or missing, what changed, how it was checked. No headings, checklists, emoji or footers.
 - Do not touch luke-images/ or tools/.
 - Playwright runs in CI only. You may write tests, never run them locally. No Docker or dev server unless the task says so.
 - Locally, run only typecheck, lint and tokens:check. If a check script does not exist yet, say so and set it up as the first task.
