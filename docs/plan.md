@@ -12,7 +12,7 @@ Status: [x] done · [ ] to do · [~] in progress · [?] open decision
 - Atomic design: atoms, molecules, organisms, templates. All Three.js in src/components/scene/.
 - Design system first. One token source in OKLCH generates the CSS (with sRGB fallback) and TypeScript. Components use tokens only, from the first use.
 - Three.js through react-three-fiber. GSAP for scroll scenes. Motion for UI state and route transitions. Never two motion libraries on one element.
-- Local checks: typecheck, lint, tokens:check. Playwright, axe and Lighthouse run in CI only, on each PR.
+- Local checks: typecheck, lint, tokens:check, content:check, test. Playwright, axe and Lighthouse run in CI only, on each PR.
 - Code: simple and readable, descriptive names, the plain approach over the clever one. No abstraction until the third repeat.
 - Git: every change goes through a branch and a PR into main. Nobody pushes to main directly. The owner merges.
 - luke-images/ (reference) and tools/ (scrape scripts) are not committed. Optimized web copies go in public/works/.
@@ -30,7 +30,7 @@ Status: [x] done · [ ] to do · [~] in progress · [?] open decision
 - [x] T1 Project setup: Next.js, folders, Text atom, typecheck, lint
 - [x] T2 Tokens: OKLCH source (tokens/tokens.json), generator for CSS (sRGB fallback) and TS, checks for drift, gamut, contrast (4.5:1 text, 3:1 UI, both themes) and raw colors in src CSS, 7 generator tests. Palette sampled from the paintings (MVP, can change).
 - [x] T2b Fonts: Tanker (titles) and Switzer (body) from Fontshare, through next/font/local, added as tokens
-- [ ] T3 Content: typed schema for works, optimized images in public/works/, image checks (alt text, set size, file size cap, format)
+- [x] T3 Content: 100 works (38 paintings page, 32 portfolio, 30 drawings) in src/content/works.json with typed access (works.ts), contact details in site.json, web images (longest side 1600 px, under 600 KB) in public/works/. content:check validates fields, alt text, image files, sizes and dimensions. Open items for Luke in docs/content-flags.md.
 - [ ] T4 CI on GitHub Actions: typecheck, lint, tokens:check, build, Playwright screenshots (pinned Docker image, WebGL replaced by poster), axe in both themes, Lighthouse budgets, one load test for each work page
 
 ## Phase 2: Direction
@@ -59,12 +59,7 @@ Status: [x] done · [ ] to do · [~] in progress · [?] open decision
 - [ ] Domain: https://lukedepoloart.com (without www) has no working TLS. Fix it or redirect it to www.
 
 ## Open questions for Luke
-- Titles, sizes, years and prices. How do buyers buy?
-- High-resolution originals, mainly the self-portrait (current copy is 720 x 960 px)
-- Permission to use his face and the studio photo
-- Where the nudes go (about 10 works)
-- Confirm copies: two works marked "John Singer Sargent", one marked "Rembrandt"
-- Confirm which works are self-portraits
+See docs/content-flags.md. Answered: titles, sizes and prices come from his old site; buyers pay through PayPal links (36 paintings).
 
 ## Changelog
 - 2026-12-24: Plan created. T1 done.
@@ -73,3 +68,4 @@ Status: [x] done · [ ] to do · [~] in progress · [?] open decision
 - 2026-12-24: Rule added: changes go through PRs, never directly into main.
 - 2026-12-24: T2 tokens done. Dark default theme. Fonts moved to T2b.
 - 2026-12-24: T2b fonts done: Tanker and Switzer.
+- 2026-12-24: tools/ untracked. T3 content done. Next.js dev badge hidden.

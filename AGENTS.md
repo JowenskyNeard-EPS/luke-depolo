@@ -65,7 +65,7 @@ Never invent titles, sizes, prices, bios, press or quotes. Use only what is in s
 - Each PR gets a short, plain description: what was wrong or missing, what changed, how it was checked. No headings, checklists, emoji or footers.
 - Do not touch luke-images/ or tools/.
 - Playwright runs in CI only. You may write tests, never run them locally. No Docker or dev server unless the task says so.
-- Locally, run only typecheck, lint and tokens:check. If a check script does not exist yet, say so and set it up as the first task.
+- Locally, run only typecheck, lint, tokens:check, content:check and test. If a check script does not exist yet, say so and set it up as the first task.
 - No new dependency without naming it, its size, and why nothing existing works.
 - Stop and ask when the idea is ambiguous in a way that changes the build. Otherwise decide, and say what you decided.
 - When a decision or a step changes, update docs/plan.md in the same change.

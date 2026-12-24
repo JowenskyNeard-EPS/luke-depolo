@@ -30,6 +30,8 @@ flowchart LR
 | generate | Writes the style files. Used by build-tokens, and by check-tokens to compare. |
 | checks | The four rules that check-tokens runs. |
 | tests | Proves the color math and the four rules work. |
+| **check-content** | The quality gate for the works: every work has valid details and alt text, and every image exists, is a JPEG, is under 600 KB and matches its stated size. |
+| content checks, image-size | The content rules, and a reader for JPEG sizes. Used by check-content. |
 
 ## The four rules
 
@@ -46,6 +48,7 @@ flowchart LR
 |---|---|
 | `npm run tokens:build` | Run build-tokens |
 | `npm run tokens:check` | Run the quality gate |
+| `npm run content:check` | Run the content quality gate |
 | `npm test` | Run the tests |
 
 The scrape scripts are in `tools/`, which is not in the repo.
