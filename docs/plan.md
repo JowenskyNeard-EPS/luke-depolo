@@ -36,16 +36,19 @@ Status: [x] done · [ ] to do · [~] in progress · [?] open decision
 
 ## Phase 2: Direction
 - [x] Mood: dark, mystical and edgy. Skulls, graveyard feel, raw and expressive brushwork. Not classical. Effe Pinna's bold type and interaction fit this.
-- [ ] Write docs/brief.md and docs/direction.md
+- [x] Write docs/brief.md and docs/direction.md
 - [ ] Palette sampled from the paintings
-- [ ] Three directions for the site, then pick one
+- [x] Three directions for the opening scene: picked B, floating diorama (real 3D rug, chair and framed paintings, Luke as a cutout figure)
 
 ## Phase 3: Opening scene
 - Concept: Luke sits on his chair in the center. His room floats in an empty space, the red rug as the floor, his framed paintings around him.
-- Build: painted cutout layers from the photo (head, body, arms, legs on separate planes with depth). Frames and room in real 3D.
+- Build: direction B. Luke as a cutout figure (mask from PhotoCraft, cleaned by hand). Rug, chair and 8 to 12 framed paintings in real 3D. Scroll moves the camera through the frames into the gallery.
 - Interaction: he looks at the cursor. Drag him; on release he floats back to his chair (no throw).
-- [ ] Spike first: test 60 fps on a mid laptop and a phone (the owner measures). Stop if it fails.
+- [x] Spike first: test 60 fps on a mid laptop and a phone (the owner measures). Stop if it fails. Spike page: /spike (Luke cutout, 12 framed paintings, fps meter). Result: lowest 60 fps on the owner's laptop and iPhone. Passed. 3D chunk: 240 kB gzip, loaded after first paint.
 - [ ] Build with poster fallback, reduced-motion still frame, pause off-screen
+
+## Cleanup
+- [ ] ESLint 10 vs eslint-config-next plugins that list ESLint 9 as a peer (ERESOLVE warnings on npm install). Lint works.
 
 ## Phase 4: Gallery
 - [ ] Paintings float in an open field. Click one to see it flat and clear.
@@ -71,3 +74,6 @@ See docs/content-flags.md. Answered: titles, sizes and prices come from his old 
 - 2026-12-24: T2b fonts done: Tanker and Switzer.
 - 2026-12-24: tools/ untracked. T3 content done. Next.js dev badge hidden.
 - 2026-12-24: T4 CI done. Screenshot tests moved to T4b (no real screens yet).
+- 2026-12-24: Brief and direction written. Opening scene: direction B, floating diorama.
+- 2026-12-24: Spike built at /spike. Added three, @react-three/fiber. Waiting for fps numbers.
+- 2026-12-24: Spike passed: lowest 60 fps on laptop and iPhone.
