@@ -1,5 +1,6 @@
-# Reference material only. Never commit.
+# Reference material and scrape tools. Never commit.
 luke-images/
+tools/
 
 # Dependencies and builds
 node_modules/

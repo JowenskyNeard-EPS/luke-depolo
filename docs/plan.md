@@ -15,7 +15,7 @@ Status: [x] done · [ ] to do · [~] in progress · [?] open decision
 - Local checks: typecheck, lint, tokens:check. Playwright, axe and Lighthouse run in CI only, on each PR.
 - Code: simple and readable, descriptive names, the plain approach over the clever one. No abstraction until the third repeat.
 - Git: every change goes through a branch and a PR into main. Nobody pushes to main directly. The owner merges.
-- luke-images/ (reference) is not committed. Optimized web copies go in public/works/.
+- luke-images/ (reference) and tools/ (scrape scripts) are not committed. Optimized web copies go in public/works/.
 - Content integrity: never invent titles, sizes, prices, bios or quotes. Copies of master works are labeled as copies.
 - Themes: dark is the default. Light theme with data-theme="light" on <html>.
 - Fonts: Fontshare files are in the private repo. Remove src/app/fonts/ before the repo ever becomes public.
