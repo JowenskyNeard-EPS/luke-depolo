@@ -1,0 +1,23 @@
+/*
+  Fallback values stay until task 2 generates the real tokens.
+  After that, remove the fallbacks.
+*/
+
+.text {
+  color: var(--color-text, CanvasText);
+  font-family: var(--font-family-body, system-ui, sans-serif);
+  line-height: var(--line-height-body, 1.5);
+}
+
+.small {
+  font-size: var(--font-size-small, 0.875rem);
+}
+
+.body {
+  font-size: var(--font-size-body, 1rem);
+}
+
+.display {
+  font-size: var(--font-size-display, 4rem);
+  line-height: var(--line-height-display, 1);
+}

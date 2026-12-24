@@ -1,0 +1,67 @@
+# Plan
+
+The single source for what we build and in which order.
+Update this file in the same change whenever a decision or a step changes.
+Add one line to the Changelog at the bottom for each change.
+
+Status: [x] done · [ ] to do · [~] in progress · [?] open decision
+
+## Locked decisions
+- Next.js 16 (App Router), TypeScript strict, deploy on Vercel. No static export (it turns off image optimization).
+- CSS Modules. No Tailwind.
+- Atomic design: atoms, molecules, organisms, templates. All Three.js in src/components/scene/.
+- Design system first. One token source in OKLCH generates the CSS (with sRGB fallback) and TypeScript. Components use tokens only, from the first use.
+- Three.js through react-three-fiber. GSAP for scroll scenes. Motion for UI state and route transitions. Never two motion libraries on one element.
+- Local checks: typecheck, lint, tokens:check. Playwright, axe and Lighthouse run in CI only, on each PR.
+- Code: simple and readable, descriptive names, the plain approach over the clever one. No abstraction until the third repeat.
+- luke-images/ (reference) is not committed. Optimized web copies go in public/works/.
+- Content integrity: never invent titles, sizes, prices, bios or quotes. Copies of master works are labeled as copies.
+- Performance: text visible before WebGL. First Load JS under 180 kB gzip, without the 3D chunk. Lighthouse 95+ on mobile.
+
+## Phase 0: Reference
+- [x] Download Luke's site images: 91 works (about 69 paintings, 22 drawings) in luke-images/
+- [x] Two images of Luke: photo on his chair in his studio, self-portrait with skull
+- [x] Inspiration: Chris Williams (floating field), Michelle Kaye (works hung on wires), Effe Pinna (interactive figure, bold type)
+
+## Phase 1: Foundation
+- [x] T1 Project setup: Next.js, folders, Text atom, typecheck, lint
+- [ ] T2 Tokens: OKLCH source, generator (CSS + TS), checks for drift, contrast (4.5:1 text, 3:1 UI, both themes), gamut, raw values in UI CSS; tests for the generator; fonts
+- [ ] T3 Content: typed schema for works, optimized images in public/works/, image checks (alt text, set size, file size cap, format)
+- [ ] T4 CI on GitHub Actions: typecheck, lint, tokens:check, build, Playwright screenshots (pinned Docker image, WebGL replaced by poster), axe in both themes, Lighthouse budgets, one load test for each work page
+
+## Phase 2: Direction
+- [x] Mood: dark, mystical and edgy. Skulls, graveyard feel, raw and expressive brushwork. Not classical. Effe Pinna's bold type and interaction fit this.
+- [ ] Write docs/brief.md and docs/direction.md
+- [ ] Palette sampled from the paintings
+- [ ] Three directions for the site, then pick one
+
+## Phase 3: Opening scene
+- Concept: Luke sits on his chair in the center. His room floats in an empty space, the red rug as the floor, his framed paintings around him.
+- Build: painted cutout layers from the photo (head, body, arms, legs on separate planes with depth). Frames and room in real 3D.
+- Interaction: he looks at the cursor. Drag him; on release he floats back to his chair (no throw).
+- [ ] Spike first: test 60 fps on a mid laptop and a phone (the owner measures). Stop if it fails.
+- [ ] Build with poster fallback, reduced-motion still frame, pause off-screen
+
+## Phase 4: Gallery
+- [ ] Paintings float in an open field. Click one to see it flat and clear.
+- [ ] Drawings section. Idea: a 3D hand that draws each drawing (hardest part, do last)
+
+## Phase 5: Pages
+- [ ] Work page for each work
+- [ ] About and contact (only real content from Luke)
+
+## Phase 6: Launch
+- [ ] Vercel deploy
+- [ ] Domain: https://lukedepoloart.com (without www) has no working TLS. Fix it or redirect it to www.
+
+## Open questions for Luke
+- Titles, sizes, years and prices. How do buyers buy?
+- High-resolution originals, mainly the self-portrait (current copy is 720 x 960 px)
+- Permission to use his face and the studio photo
+- Where the nudes go (about 10 works)
+- Confirm copies: two works marked "John Singer Sargent", one marked "Rembrandt"
+- Confirm which works are self-portraits
+
+## Changelog
+- 2026-12-24: Plan created. T1 done.
+- 2026-12-24: Mood decided: dark, mystical, edgy (not classical).

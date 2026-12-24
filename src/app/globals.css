@@ -1,0 +1,34 @@
+/*
+  Base styles only. Colors, type and spacing come from the generated
+  tokens in src/styles once the token pipeline exists (task 2).
+  Until then, system colors keep light and dark mode readable.
+*/
+
+:root {
+  color-scheme: light dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: Canvas;
+  color: CanvasText;
+  font-family: system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
