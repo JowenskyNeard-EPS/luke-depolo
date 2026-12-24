@@ -65,3 +65,4 @@ Status: [x] done · [ ] to do · [~] in progress · [?] open decision
 ## Changelog
 - 2026-12-24: Plan created. T1 done.
 - 2026-12-24: Mood decided: dark, mystical, edgy (not classical).
+- 2026-12-24: Private repo created: github.com/JowenskyNeard-EPS/luke-depolo. Agents must not add Co-authored-by trailers.
