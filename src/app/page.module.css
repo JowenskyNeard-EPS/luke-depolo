@@ -1,0 +1,13 @@
+/* The name is in the server HTML, so it shows before the 3D scene loads. */
+.artistName {
+  position: fixed;
+  z-index: 1;
+  top: var(--space-3);
+  left: var(--space-3);
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-lead);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0.02em;
+}
