@@ -28,9 +28,8 @@ The home page is a 3D studio wall. You start in front of Luke, then walk along a
 | Route | What it is |
 |---|---|
 | `/` | The studio wall. Shows a poster first, then the 3D scene. Without WebGL, a grid of the paintings |
-| `/prototype/detail` | Prototype: open a painting from the wall. Not for launch |
 
-Add `?fps` to any scene page to see the frame rate meter.
+Add `?fps` to the address to see the frame rate meter.
 
 ## How the studio wall works
 - **Poster:** a still of Luke on the wall, in the server HTML, so something shows at once. It fades out when the 3D scene has drawn.
@@ -42,7 +41,7 @@ Add `?fps` to any scene page to see the frame rate meter.
 ## Folders
 - `src/app`: routes, global CSS and fonts
 - `src/components`: atomic design (atoms, molecules, organisms, templates)
-- `src/components/scene`: all three.js code. `studio/` holds the wall, `studio/detail/` the detail prototype
+- `src/components/scene`: all three.js code. `studio/` holds the wall
 - `src/content`: `works.json` (100 works) and `site.json`, with types
 - `src/styles`: generated tokens. Do not edit by hand
 - `tokens/`, `scripts/`: the token source, and the token and content generators and checks
@@ -54,7 +53,7 @@ Add `?fps` to any scene page to see the frame rate meter.
 ## CI
 Every pull request runs three jobs:
 1. **Checks:** typecheck, lint, tokens:check, content:check, unit tests and a production build.
-2. **Browser tests:** Playwright in the pinned Playwright Docker image. axe in both themes, every work image served, the painting detail view.
+2. **Browser tests:** Playwright in the pinned Playwright Docker image. axe in both themes, every work image served.
 3. **Lighthouse (mobile):** performance and accessibility 95+, best practices and SEO 90+, all scripts under 450 kB.
 
 ## Working rules
