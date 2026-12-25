@@ -56,20 +56,30 @@ Templates and reference sites are reference only. Nothing is copied in.
 - [x] Step 1: studio wall is the home page; /spike, /prototype, the floating-frame code and the frame token removed; fps meter behind ?fps
 - [x] Step 2: poster (Luke on the wall, in the server HTML, fades out when the scene draws); grid of the paintings without WebGL or if the scene fails; reduced motion moves stop to stop with no animation. Pause: the browser already stops drawing in hidden tabs, and the scene fills the screen, so nothing extra.
 - [ ] Step 3: tune light, chalk marks, rug and Luke's pool; check phone layout
-- [ ] Step 4: select a painting to see it large with its details and purchase link
-- [ ] Step 5: all works on the wall, not only 12 (paintings first, drawings section after)
+- [ ] Step 4: moved to Phase 4 (archive and detail view)
+- [ ] Step 5: all works on the wall, not only 12. Revisit after the archive: the wall may stay a selection, with the archive showing everything
 
 ## Cleanup
 - [ ] ESLint 10 vs eslint-config-next plugins that list ESLint 9 as a peer (ERESOLVE warnings on npm install). Lint works.
 
-## Phase 4: Drawings
+## Phase 4: Archive and detail view
+See "The archive" in docs/direction.md.
+- [ ] Prototype on its own branch: `/works` grid (true proportions, dark, soft edges, filters) and `/works/[slug]`
+- [ ] Detail view: large image, caption, price and Buy only for works for sale, thumbnail strip, arrows and Escape
+- [ ] Detail opens over the archive without a page load; a direct link opens the full page
+- [ ] Wall: selecting a painting opens the same detail view
+- [ ] Way in from the wall: scroll down or the Wall / Archive switch; the name moves into the header (reduced motion: no movement)
+- [ ] Tests: Playwright and axe for filters, opening a work, arrows, Escape. Lighthouse covers /works.
+- [ ] Questions for Luke before launch: sizes for 20 drawings, where the nudes go
+
+## Phase 5: Drawings
 - [ ] Drawings section. Idea: a 3D hand that draws each drawing (hardest part, do last)
 
-## Phase 5: Pages
-- [ ] Work page for each work
+## Phase 6: Pages
+- [ ] Work page for each work: covered by the archive (Phase 4)
 - [ ] About and contact (only real content from Luke)
 
-## Phase 6: Launch
+## Phase 7: Launch
 - [ ] Vercel deploy
 - [ ] Domain: https://lukedepoloart.com (without www) has no working TLS. Fix it or redirect it to www.
 
@@ -96,3 +106,4 @@ See docs/content-flags.md. Answered: titles, sizes and prices come from his old 
 - 2026-12-24: Lighthouse script limit raised from 180 kB to 450 kB, because Lighthouse counts the 3D chunk on the home page. The 180 kB first-load goal stays.
 - 2026-12-24: Step 2 done: poster, no-WebGL grid, reduced-motion stops.
 - 2026-12-24: Added the rule for ideas from outside sources. The painting detail prototype was tried and dropped; step 4 is still open.
+- 2026-12-25: Added the archive direction (all works, filters, detail view). Step 4 moved into it as Phase 4.
