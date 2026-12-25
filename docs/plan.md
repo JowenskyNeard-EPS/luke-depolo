@@ -45,7 +45,11 @@ Status: [x] done · [ ] to do · [~] in progress · [?] open decision
 - Build: direction B. Luke as a cutout figure (mask from PhotoCraft, cleaned by hand). Rug, chair and 8 to 12 framed paintings in real 3D. Scroll moves the camera through the frames into the gallery.
 - Interaction: he looks at the cursor. Drag him; on release he floats back to his chair (no throw).
 - [x] Spike first: test 60 fps on a mid laptop and a phone (the owner measures). Stop if it fails. Spike page: /spike (Luke cutout, 12 framed paintings, fps meter). Result: lowest 60 fps on the owner's laptop and iPhone. Passed. 3D chunk: 240 kB gzip, loaded after first paint.
-- [ ] Build with poster fallback, reduced-motion still frame, pause off-screen
+- [x] Real scene, step 1: layout for phone (8 frames) and wide screens (12 frames), placed by screen position, camera moves back on narrower screens. Phone frames may run off the edge for now.
+- [ ] Step 2: gold frames with a bevel, light on Luke
+- [ ] Step 3: depth: red rug floor, mist, dust in the light
+- [ ] Step 4: poster fallback and the plain path without WebGL, reduced-motion still frame, pause off-screen
+- [ ] Step 5: scroll moves the camera through the frames toward the gallery
 
 ## Cleanup
 - [ ] ESLint 10 vs eslint-config-next plugins that list ESLint 9 as a peer (ERESOLVE warnings on npm install). Lint works.
@@ -77,3 +81,5 @@ See docs/content-flags.md. Answered: titles, sizes and prices come from his old 
 - 2026-12-24: Brief and direction written. Opening scene: direction B, floating diorama.
 - 2026-12-24: Spike built at /spike. Added three, @react-three/fiber. Waiting for fps numbers.
 - 2026-12-24: Spike passed: lowest 60 fps on laptop and iPhone.
+- 2026-12-24: Real scene step 1 (layout) built.
+- 2026-12-24: Step 1 layout approved.

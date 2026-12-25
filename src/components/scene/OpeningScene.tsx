@@ -1,11 +1,12 @@
 "use client";
 
-import { Canvas } from "@react-three/fiber";
-import { Suspense, useSyncExternalStore } from "react";
+import { Canvas, useThree } from "@react-three/fiber";
+import { Suspense, useEffect, useSyncExternalStore } from "react";
 import { tokens } from "@/styles/tokens";
 import { FloatingFrame } from "./FloatingFrame";
 import { FpsMeter } from "./FpsMeter";
 import { LukeFigure } from "./LukeFigure";
+import { CAMERA_HEIGHT, layoutForAspectRatio } from "./sceneLayout";
 import { sceneWorks } from "./sceneWorks";
 import styles from "./OpeningScene.module.css";
 
@@ -25,12 +26,34 @@ function usePrefersReducedMotion() {
   );
 }
 
-// Frames sit on a loose ring around Luke, mostly to the sides and behind him.
-function framePosition(index: number, total: number): [number, number, number] {
-  const angle = (index / total) * Math.PI * 2;
-  const radius = 3.4 + (index % 3) * 0.7;
-  const height = ((index * 7) % 5) * 0.55 - 1.1;
-  return [Math.sin(angle) * radius, height, Math.cos(angle) * radius * 0.6 - 1.5];
+type SceneContentProps = { isMotionAllowed: boolean };
+
+// Lives inside the Canvas, so it can read the screen size and move the camera.
+function SceneContent({ isMotionAllowed }: SceneContentProps) {
+  const camera = useThree((state) => state.camera);
+  const aspectRatio = useThree((state) => state.size.width / state.size.height);
+  const layout = layoutForAspectRatio(aspectRatio);
+
+  useEffect(() => {
+    camera.position.set(0, CAMERA_HEIGHT, layout.cameraDistance);
+    camera.updateProjectionMatrix();
+  }, [camera, layout.cameraDistance]);
+
+  return (
+    <>
+      {layout.framePositions.map((position, index) => (
+        <FloatingFrame
+          key={sceneWorks[index].work.slug}
+          sceneWork={sceneWorks[index]}
+          position={position}
+          cameraDistance={layout.cameraDistance}
+          driftOffset={index * 1.7}
+          isMotionAllowed={isMotionAllowed}
+        />
+      ))}
+      <LukeFigure isMotionAllowed={isMotionAllowed} />
+    </>
+  );
 }
 
 export function OpeningScene() {
@@ -41,7 +64,7 @@ export function OpeningScene() {
     <div className={styles.stage}>
       <Canvas
         className={styles.canvas}
-        camera={{ position: [0, 0.3, 7], fov: 40 }}
+        camera={{ position: [0, CAMERA_HEIGHT, 7], fov: 40 }}
         dpr={[1, 1.5]}
         frameloop={isMotionAllowed ? "always" : "demand"}
         gl={{ antialias: true, powerPreference: "high-performance" }}
@@ -50,16 +73,7 @@ export function OpeningScene() {
         <ambientLight intensity={0.6} />
         <directionalLight position={[2, 4, 5]} intensity={1.4} />
         <Suspense fallback={null}>
-          {sceneWorks.map((sceneWork, index) => (
-            <FloatingFrame
-              key={sceneWork.work.slug}
-              sceneWork={sceneWork}
-              position={framePosition(index, sceneWorks.length)}
-              driftOffset={index * 1.7}
-              isMotionAllowed={isMotionAllowed}
-            />
-          ))}
-          <LukeFigure isMotionAllowed={isMotionAllowed} />
+          <SceneContent isMotionAllowed={isMotionAllowed} />
         </Suspense>
       </Canvas>
       <FpsMeter />
