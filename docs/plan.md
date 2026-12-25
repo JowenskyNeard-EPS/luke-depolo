@@ -57,7 +57,7 @@ Templates and reference sites are reference only. Nothing is copied in.
 - [x] Step 2: poster (Luke on the wall, in the server HTML, fades out when the scene draws); grid of the paintings without WebGL or if the scene fails; reduced motion moves stop to stop with no animation. Pause: the browser already stops drawing in hidden tabs, and the scene fills the screen, so nothing extra.
 - [ ] Step 3: tune light, chalk marks, rug and Luke's pool; check phone layout
 - [x] Wall drifts slowly along the paintings when idle (starts after 4 s, pauses on input, turns at the ends)
-- [ ] Luke at the start of the wall: revisit. Tried and dropped: leaning out of a canvas, charcoal legs, stepping out of a canvas, a chest-up puppet from the brushes photo, his self-portrait "Me" taped to the wall. The current photo cutout stays for now.
+- [x] Luke's room: his photograph as a large print (public/scene/luke-print.webp), a partition into the gallery, the wire and paintings only in the gallery, the slow walk only after the first arrow. Tried and dropped before: leaning out of a canvas, charcoal legs, stepping out of a canvas, a chest-up puppet, his self-portrait "Me" taped to the wall.
 - [ ] Step 4: moved to Phase 4 (archive and detail view)
 - [ ] Step 5: all works on the wall, not only 12. Revisit after the archive: the wall may stay a selection, with the archive showing everything
 
@@ -112,3 +112,4 @@ See docs/content-flags.md. Answered: titles, sizes and prices come from his old 
 - 2026-12-25: Archive prototype built: /works with filters, detail over the archive, full work pages, thumbnail strip, tests. Lighthouse now also checks /works.
 - 2026-12-25: Wall paintings open the detail view. Camera lean and Luke's turn toward the pointer made calmer.
 - 2026-12-25: Wall drift added. Luke at the start: all variants dropped, to revisit; prototypes removed. Archive work count removed.
+- 2026-12-25: Opening room: Luke's print alone, partition into the gallery. The draggable cutout of Luke was removed.

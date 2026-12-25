@@ -7,6 +7,9 @@ import { tokens } from "@/styles/tokens";
 import { SrgbTextureLoader } from "../SrgbTextureLoader";
 import {
   FLOOR_Y,
+  PARTITION_DEPTH,
+  PARTITION_THICKNESS,
+  PARTITION_X,
   WALL_END_X,
   WALL_HEIGHT,
   WALL_START_X,
@@ -17,6 +20,7 @@ import {
 } from "./studioLayout";
 import { createPoolTexture, createWallTexture } from "./wallTexture";
 
+const PARTITION_COLOR = tokens.color.dark.wall.hex;
 const WIRE_COLOR = tokens.color.dark["text-muted"].hex;
 const FLOOR_COLOR = tokens.color.dark.background.hex;
 const GLOW_COLOR = tokens.color.dark["scene-glow"].hex;
@@ -62,9 +66,16 @@ export function StudioRoom() {
         <meshBasicMaterial map={wallTexture} toneMapped={false} />
       </mesh>
 
-      <mesh position={[wallCenterX, WIRE_Y, WALL_Z + 0.06]}>
-        <boxGeometry args={[WALL_WIDTH, 0.008, 0.008]} />
+      {/* The wire runs only in the gallery, from the partition on. */}
+      <mesh position={[(PARTITION_X + WALL_END_X) / 2, WIRE_Y, WALL_Z + 0.06]}>
+        <boxGeometry args={[WALL_END_X - PARTITION_X, 0.008, 0.008]} />
         <meshBasicMaterial color={WIRE_COLOR} />
+      </mesh>
+
+      {/* The partition between Luke's room and the gallery. */}
+      <mesh position={[PARTITION_X, FLOOR_Y + WALL_HEIGHT / 2, WALL_Z + PARTITION_DEPTH / 2]}>
+        <boxGeometry args={[PARTITION_THICKNESS, WALL_HEIGHT, PARTITION_DEPTH]} />
+        <meshStandardMaterial color={PARTITION_COLOR} roughness={1} />
       </mesh>
 
       {wallMarks.map(([file, x, y, height, tilt], index) => (
