@@ -5,21 +5,22 @@ import { useRef } from "react";
 import { Group } from "three";
 import { SrgbTextureLoader } from "./SrgbTextureLoader";
 import { tokens } from "@/styles/tokens";
+import type { FramePosition } from "./sceneLayout";
 import type { SceneWork } from "./sceneWorks";
 
 const PAINTING_HEIGHT = 1.1;
 const FRAME_BORDER = 0.08;
 const FRAME_DEPTH = 0.06;
-const CAMERA_TARGET: [number, number, number] = [0, 0, 7];
 
 type FloatingFrameProps = {
   sceneWork: SceneWork;
-  position: [number, number, number];
+  position: FramePosition;
+  cameraDistance: number;
   driftOffset: number;
   isMotionAllowed: boolean;
 };
 
-export function FloatingFrame({ sceneWork, position, driftOffset, isMotionAllowed }: FloatingFrameProps) {
+export function FloatingFrame({ sceneWork, position, cameraDistance, driftOffset, isMotionAllowed }: FloatingFrameProps) {
   const texture = useLoader(SrgbTextureLoader, sceneWork.textureUrl);
   const group = useRef<Group>(null);
 
@@ -33,7 +34,7 @@ export function FloatingFrame({ sceneWork, position, driftOffset, isMotionAllowe
   });
 
   return (
-    <group ref={group} position={position} onUpdate={(self) => self.lookAt(...CAMERA_TARGET)}>
+    <group ref={group} position={position} onUpdate={(self) => self.lookAt(0, 0, cameraDistance)}>
       <mesh position={[0, 0, -FRAME_DEPTH / 2]}>
         <boxGeometry args={[paintingWidth + FRAME_BORDER * 2, PAINTING_HEIGHT + FRAME_BORDER * 2, FRAME_DEPTH]} />
         <meshStandardMaterial color={tokens.color.dark.frame.hex} roughness={0.45} metalness={0.6} />
