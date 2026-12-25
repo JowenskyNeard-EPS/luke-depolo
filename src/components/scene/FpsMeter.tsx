@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import styles from "./FpsMeter.module.css";
 
-// Spike only: shows frames per second, averaged over each second, and the lowest second so far.
+// Shows frames per second, averaged over each second, and the lowest second so far.
 export function FpsMeter() {
   const [reading, setReading] = useState({ current: 0, lowest: 0 });
 

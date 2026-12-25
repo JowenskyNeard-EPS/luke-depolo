@@ -35,10 +35,6 @@ export const tokens = {
         "oklch": "oklch(0.74 0.14 80)",
         "hex": "#d9a02c"
       },
-      "frame": {
-        "oklch": "oklch(0.74 0.14 80)",
-        "hex": "#d9a02c"
-      },
       "scene-light": {
         "oklch": "oklch(0.94 0.014 90)",
         "hex": "#efebe1"
@@ -84,10 +80,6 @@ export const tokens = {
       "focus": {
         "oklch": "oklch(0.55 0.13 256)",
         "hex": "#3972bc"
-      },
-      "frame": {
-        "oklch": "oklch(0.46 0.035 62)",
-        "hex": "#675444"
       },
       "scene-light": {
         "oklch": "oklch(0.94 0.014 90)",

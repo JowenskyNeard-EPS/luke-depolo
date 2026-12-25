@@ -42,7 +42,6 @@
   --color-text-muted: #aba397;
   --color-accent: #d64938;
   --color-focus: #d9a02c;
-  --color-frame: #d9a02c;
   --color-scene-light: #efebe1;
   --color-scene-glow: #d9a02c;
   --color-wall: #130e0c;
@@ -58,7 +57,6 @@
     --color-text-muted: oklch(0.72 0.02 80);
     --color-accent: oklch(0.6 0.18 30);
     --color-focus: oklch(0.74 0.14 80);
-    --color-frame: oklch(0.74 0.14 80);
     --color-scene-light: oklch(0.94 0.014 90);
     --color-scene-glow: oklch(0.74 0.14 80);
     --color-wall: oklch(0.17 0.01 40);
@@ -75,7 +73,6 @@
   --color-text-muted: #675444;
   --color-accent: #b3241b;
   --color-focus: #3972bc;
-  --color-frame: #675444;
   --color-scene-light: #efebe1;
   --color-scene-glow: #d9a02c;
   --color-wall: #130e0c;
@@ -91,7 +88,6 @@
     --color-text-muted: oklch(0.46 0.035 62);
     --color-accent: oklch(0.5 0.18 29);
     --color-focus: oklch(0.55 0.13 256);
-    --color-frame: oklch(0.46 0.035 62);
     --color-scene-light: oklch(0.94 0.014 90);
     --color-scene-glow: oklch(0.74 0.14 80);
     --color-wall: oklch(0.17 0.01 40);

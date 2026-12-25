@@ -10,7 +10,7 @@ import { CameraRig } from "./CameraRig";
 import { HangingPainting } from "./HangingPainting";
 import { StudioRoom } from "./StudioRoom";
 import { paintingXPositions, stopXPositions } from "./studioLayout";
-import styles from "./StudioPrototype.module.css";
+import styles from "./StudioWall.module.css";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const WHEEL_STEP_DELAY_MS = 650;
@@ -30,11 +30,13 @@ function usePrefersReducedMotion() {
 
 const lastStop = stopXPositions.length - 1;
 
-export function StudioPrototype() {
+export function StudioWall() {
   const isMotionAllowed = !usePrefersReducedMotion();
   const [currentStop, setCurrentStop] = useState(0);
   const lastWheelStep = useRef(0);
   const swipeStartX = useRef<number | null>(null);
+  // Add ?fps to the address to see the frame rate meter.
+  const [isFpsMeterShown] = useState(() => new URLSearchParams(window.location.search).has("fps"));
 
   const goToStop = useCallback((stop: number) => {
     setCurrentStop(Math.max(0, Math.min(lastStop, stop)));
@@ -105,7 +107,6 @@ export function StudioPrototype() {
         </Suspense>
       </Canvas>
 
-      <p className={styles.artistName}>Luke DePolo</p>
       <nav className={styles.controls} aria-label="Walk along the wall">
         <button type="button" onClick={() => goToStop(currentStop - 1)} disabled={currentStop === 0}>
           ← <span className="visually-hidden">Previous</span>
@@ -120,7 +121,7 @@ export function StudioPrototype() {
           → <span className="visually-hidden">Next</span>
         </button>
       </nav>
-      <FpsMeter />
+      {isFpsMeterShown && <FpsMeter />}
     </div>
   );
 }

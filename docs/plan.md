@@ -45,7 +45,7 @@ Status: [x] done · [ ] to do · [~] in progress · [?] open decision
 - [x] Spike: floating diorama at /spike, lowest 60 fps on laptop and iPhone. Direction later changed.
 - [x] Layout for phone and wide screens (floating diorama). Superseded.
 - [x] Prototype: the studio wall at /prototype (dark plaster wall, chalk drawings, red rug, 12 unframed paintings on a wire under picture lights, Luke at the start, stop-to-stop movement). Approved.
-- [ ] Step 1: make the studio wall the home page; remove /spike, the floating-frame code and unused tokens
+- [x] Step 1: studio wall is the home page; /spike, /prototype, the floating-frame code and the frame token removed; fps meter behind ?fps
 - [ ] Step 2: poster fallback and the plain path without WebGL (a simple list of the works), reduced-motion still frames, pause off-screen
 - [ ] Step 3: tune light, chalk marks, rug and Luke's pool; check phone layout
 - [ ] Step 4: select a painting to see it large with its details and purchase link
@@ -83,3 +83,5 @@ See docs/content-flags.md. Answered: titles, sizes and prices come from his old 
 - 2026-12-24: Real scene step 1 (layout) built.
 - 2026-12-24: Step 1 layout approved.
 - 2026-12-24: Direction changed to the studio wall (walkable room, unframed paintings on a wire). Frames and the floating ring dropped. Prototype approved.
+
+- 2026-12-24: Studio wall moved to the home page. Spike and prototype routes removed.

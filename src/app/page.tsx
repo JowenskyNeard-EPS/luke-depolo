@@ -1,11 +1,11 @@
-import { Text } from "@/components/atoms/Text/Text";
+import { StudioWallLoader } from "@/components/scene/studio/StudioWallLoader";
+import styles from "./page.module.css";
 
 export default function HomePage() {
   return (
     <main>
-      <Text as="h1" size="display">
-        Luke DePolo
-      </Text>
+      <h1 className={styles.artistName}>Luke DePolo</h1>
+      <StudioWallLoader />
     </main>
   );
 }
