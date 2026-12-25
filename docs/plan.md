@@ -31,7 +31,7 @@ Status: [x] done · [ ] to do · [~] in progress · [?] open decision
 - [x] T2 Tokens: OKLCH source (tokens/tokens.json), generator for CSS (sRGB fallback) and TS, checks for drift, gamut, contrast (4.5:1 text, 3:1 UI, both themes) and raw colors in src CSS, 7 generator tests. Palette sampled from the paintings (MVP, can change).
 - [x] T2b Fonts: Tanker (titles) and Switzer (body) from Fontshare, through next/font/local, added as tokens
 - [x] T3 Content: 100 works (38 paintings page, 32 portfolio, 30 drawings) in src/content/works.json with typed access (works.ts), contact details in site.json, web images (longest side 1600 px, under 600 KB) in public/works/. content:check validates fields, alt text, image files, sizes and dimensions. Open items for Luke in docs/content-flags.md.
-- [x] T4 CI on GitHub Actions: checks job (typecheck, lint, tokens:check, content:check, tests, build), browser job in the pinned Playwright Docker image (axe in both themes, every work image served), Lighthouse job (mobile: performance 95+, accessibility 95+, scripts under 180 kB).
+- [x] T4 CI on GitHub Actions: checks job (typecheck, lint, tokens:check, content:check, tests, build), browser job in the pinned Playwright Docker image (axe in both themes, every work image served), Lighthouse job (mobile: performance 95+, accessibility 95+, all scripts under 450 kB, which includes the 3D chunk).
 - [ ] T4b Screenshot tests: add with the first real screen. Snapshot the poster, not WebGL. Add one load test for each work page when pages exist.
 
 ## Phase 2: Direction
@@ -85,3 +85,4 @@ See docs/content-flags.md. Answered: titles, sizes and prices come from his old 
 - 2026-12-24: Direction changed to the studio wall (walkable room, unframed paintings on a wire). Frames and the floating ring dropped. Prototype approved.
 
 - 2026-12-24: Studio wall moved to the home page. Spike and prototype routes removed.
+- 2026-12-24: Lighthouse script limit raised from 180 kB to 450 kB, because Lighthouse counts the 3D chunk on the home page. The 180 kB first-load goal stays.
