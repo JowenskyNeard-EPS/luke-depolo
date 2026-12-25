@@ -59,7 +59,9 @@ export function CameraRig({ targetX, isMotionAllowed, isDriftAllowed, lastInputT
     let goalX = targetX;
     if (isIdle) {
       if (!driftState.isActive) {
-        Object.assign(driftState, { isActive: true, x: camera.position.x, speed: 0, reportedStop: -1 });
+        // Start from the stop the visitor chose, not from where the camera is mid-glide,
+        // so the caption never jumps back to the previous painting.
+        Object.assign(driftState, { isActive: true, x: targetX, speed: 0, reportedStop: nearestStop(targetX) });
       }
       if (driftState.direction === 1 && driftState.x >= lastStopX) {
         Object.assign(driftState, { direction: -1, restUntil: now + DRIFT_TURN_REST_MS });
@@ -81,8 +83,8 @@ export function CameraRig({ targetX, isMotionAllowed, isDriftAllowed, lastInputT
 
     smoothedPointerX.current = MathUtils.lerp(smoothedPointerX.current, state.pointer.x, 1 - Math.exp(-POINTER_EASING * delta));
     const lean = isMotionAllowed ? smoothedPointerX.current * LOOK_AROUND : 0;
-    // While drifting the camera follows the drift directly; otherwise it glides to the stop.
-    const blend = !isMotionAllowed ? 1 : isIdle ? 1 - Math.exp(-6 * seconds) : 1 - Math.exp(-GLIDE_SPEED * delta);
+    // The camera glides toward the stop, or toward the drift while idle.
+    const blend = isMotionAllowed ? 1 - Math.exp(-GLIDE_SPEED * delta) : 1;
     camera.position.x = MathUtils.lerp(camera.position.x, goalX + lean, blend);
     camera.position.y = CAMERA_HEIGHT;
     camera.position.z = MathUtils.lerp(camera.position.z, distance, blend);

@@ -28,7 +28,7 @@ The home page is a 3D studio wall. You start in front of Luke, then walk along a
 | Route | What it is |
 |---|---|
 | `/` | The studio wall. Shows a poster first, then the 3D scene. Without WebGL, a grid of the paintings. Selecting a painting opens its details |
-| `/works` | The archive: all works, filters, and a detail view over the grid. Not indexed until approved |
+| `/works` | The archive: all works, filters, and a detail view over the grid |
 | `/works/[slug]` | One work, as a full page |
 
 Add `?fps` to the address to see the frame rate meter.

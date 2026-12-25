@@ -66,7 +66,7 @@ Templates and reference sites are reference only. Nothing is copied in.
 
 ## Phase 4: Archive and detail view
 See "The archive" in docs/direction.md.
-- [ ] Prototype on its own branch: `/works` grid (true proportions, dark, soft edges, filters) and `/works/[slug]` (built, in review; not indexed until approved)
+- [ ] Prototype on its own branch: `/works` grid (true proportions, dark, soft edges, filters) and `/works/[slug]` (built, in review)
 - [ ] Detail view: large image, caption, price and Buy only for works for sale, thumbnail strip, arrows and Escape
 - [ ] Detail opens over the archive without a page load; a direct link opens the full page
 - [x] Wall: selecting a painting opens the same detail view (arrows move through the 12 wall works; the address stays on the wall)

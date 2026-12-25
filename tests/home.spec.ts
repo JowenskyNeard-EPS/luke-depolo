@@ -21,6 +21,8 @@ for (const theme of THEMES) {
 
 // With WebGL the wall shows; without it, a grid. Either way, a painting opens the detail view.
 test("a painting on the home page opens its details", async ({ page }) => {
+  // Reduced motion keeps the wall still, so the test checks the detail view, not the drift.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const gridButton = page.getByRole("button", { name: "Larger Than Death", exact: true });
   const nextButton = page.getByRole("button", { name: "Next" });
