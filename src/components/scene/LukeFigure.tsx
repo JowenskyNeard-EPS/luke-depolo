@@ -81,7 +81,8 @@ export function LukeFigure({ isMotionAllowed }: LukeFigureProps) {
       onPointerOut={() => !isDragging && (document.body.style.cursor = "auto")}
     >
       <planeGeometry args={[FIGURE_HEIGHT * FIGURE_ASPECT, FIGURE_HEIGHT]} />
-      <meshBasicMaterial map={texture} transparent alphaTest={0.02} toneMapped={false} />
+      {/* Lit by the scene's lights, so he sits in the dark studio instead of glowing. */}
+      <meshStandardMaterial map={texture} transparent alphaTest={0.02} roughness={1} metalness={0} />
     </mesh>
   );
 }

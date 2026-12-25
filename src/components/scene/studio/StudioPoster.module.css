@@ -25,6 +25,8 @@
   width: auto;
   height: 78vh;
   transform: translate(-50%, -50%);
+  /* Darker, to match Luke under the scene's lights. */
+  filter: brightness(0.6);
 }
 
 @media (max-aspect-ratio: 4/5) {
