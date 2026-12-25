@@ -41,7 +41,7 @@
   --color-text: #efebe1;
   --color-text-muted: #aba397;
   --color-accent: #d64938;
-  --color-focus: #d9a02c;
+  --color-focus: #dcd7ca;
   --color-scene-light: #efebe1;
   --color-scene-glow: #d9a02c;
   --color-wall: #130e0c;
@@ -56,7 +56,7 @@
     --color-text: oklch(0.94 0.014 90);
     --color-text-muted: oklch(0.72 0.02 80);
     --color-accent: oklch(0.6 0.18 30);
-    --color-focus: oklch(0.74 0.14 80);
+    --color-focus: oklch(0.88 0.018 88);
     --color-scene-light: oklch(0.94 0.014 90);
     --color-scene-glow: oklch(0.74 0.14 80);
     --color-wall: oklch(0.17 0.01 40);

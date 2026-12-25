@@ -18,3 +18,22 @@ for (const theme of THEMES) {
     expect(results.violations).toEqual([]);
   });
 }
+
+// With WebGL the wall shows; without it, a grid. Either way, a painting opens the detail view.
+test("a painting on the home page opens its details", async ({ page }) => {
+  await page.goto("/");
+  const gridButton = page.getByRole("button", { name: "Larger Than Death", exact: true });
+  const nextButton = page.getByRole("button", { name: "Next" });
+  await expect(gridButton.or(nextButton)).toBeVisible();
+  if (await gridButton.isVisible()) {
+    await gridButton.click();
+  } else {
+    await nextButton.click();
+    await page.getByRole("button", { name: /Larger Than Death, show details/ }).click();
+  }
+  const dialog = page.getByRole("dialog", { name: "Larger Than Death" });
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});

@@ -1,0 +1,171 @@
+.header {
+  position: fixed;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-small);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.name {
+  color: var(--color-text);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-lead);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-transform: none;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  justify-content: center;
+}
+
+.filter {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.filter[aria-pressed="true"] {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.headerEnd {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.wallLink {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6) var(--space-4);
+  margin: 0;
+  padding: var(--space-8) var(--space-4);
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-7) var(--space-7);
+    padding: var(--space-8) var(--space-7);
+  }
+}
+
+/* Each work sits centred in a cell of the same height, at its true proportions. */
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+}
+
+.work {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.image {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.edgeTop,
+.edgeBottom {
+  position: fixed;
+  z-index: 2;
+  right: 0;
+  left: 0;
+  height: var(--space-8);
+  pointer-events: none;
+}
+
+.edgeTop {
+  top: 0;
+  background: linear-gradient(var(--color-background), transparent);
+}
+
+.edgeBottom {
+  bottom: 0;
+  background: linear-gradient(transparent, var(--color-background));
+}
+
+/* Scroll effects, where the browser supports scroll-driven animations and motion is allowed.
+   Each work rises and fades in as it enters; some columns drift faster, so the grid feels layered. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .work {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .cell:nth-child(2n) {
+      animation: drift-up linear both;
+      animation-timeline: scroll(root);
+      --drift: -6rem;
+    }
+
+    @media (min-width: 48rem) {
+      .cell:nth-child(2n) {
+        animation: none;
+      }
+
+      .cell:nth-child(4n + 2) {
+        animation: drift-up linear both;
+        animation-timeline: scroll(root);
+        --drift: -8rem;
+      }
+
+      .cell:nth-child(4n + 4) {
+        animation: drift-up linear both;
+        animation-timeline: scroll(root);
+        --drift: -4rem;
+      }
+    }
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-6)) scale(0.96);
+  }
+}
+
+@keyframes drift-up {
+  to {
+    transform: translateY(var(--drift));
+  }
+}

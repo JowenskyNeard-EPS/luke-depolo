@@ -21,7 +21,7 @@
   font-size: var(--font-size-small);
 }
 
-.controls button {
+.controls > button {
   min-width: 2.75rem;
   min-height: 2.75rem;
   border: 1px solid var(--color-border);
@@ -32,15 +32,21 @@
   cursor: pointer;
 }
 
-.controls button:disabled {
+.controls > button:disabled {
   opacity: 0.3;
   cursor: default;
 }
 
 .caption {
   display: flex;
+  /* Counter and title share one text line, even when the title is a taller button. */
+  align-items: baseline;
   gap: var(--space-2);
   min-width: 14rem;
+  /* Leaves room for both arrows. A title too long to fit beside the counter moves, whole, to its own line. */
+  flex-wrap: wrap;
+  row-gap: 0;
+  max-width: calc(100vw - 9rem);
   margin: 0;
   justify-content: center;
 }
@@ -48,4 +54,18 @@
 .counter {
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.titleButton {
+  min-height: 2.75rem;
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
 }

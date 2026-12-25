@@ -1,0 +1,81 @@
+/* Three rows: a fixed image box, the caption, the navigation pinned to the bottom. */
+.view {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-3);
+  justify-items: center;
+  height: 100dvh;
+  padding: var(--space-6) var(--space-3) var(--space-3);
+  font-family: var(--font-family-body);
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(92vw, 70rem);
+  height: calc(100dvh - 15rem);
+}
+
+.image {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  animation: fade-in var(--duration-medium) var(--easing-standard);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Small caps caption, aligned to the right edge of the image box. */
+.caption {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  justify-self: center;
+  width: min(92vw, 70rem);
+  color: var(--color-text);
+  font-size: var(--font-size-small);
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.caption p {
+  margin: 0;
+}
+
+.title {
+  margin: 0;
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+}
+
+.note {
+  justify-self: end;
+  max-width: 32rem;
+  color: var(--color-text-muted);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.buy {
+  color: var(--color-accent);
+  text-underline-offset: 0.3em;
+}
+
+.navigation {
+  display: flex;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    animation: none;
+  }
+}

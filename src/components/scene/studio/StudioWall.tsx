@@ -30,7 +30,14 @@ function usePrefersReducedMotion() {
 
 const lastStop = stopXPositions.length - 1;
 
-type StudioWallProps = { onReady?: () => void };
+type StudioWallProps = {
+  onReady?: () => void;
+  onOpenWork: (slug: string) => void;
+  isWorkOpen: boolean;
+};
+
+const DRIFT_START_DELAY_MS = 4000; // let the visitor take in Luke before the walk starts
+const INPUT_EVENTS = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
 
 // Runs once everything inside Suspense has loaded, on the next frame.
 function ReadySignal({ onReady }: { onReady?: () => void }) {
@@ -41,11 +48,20 @@ function ReadySignal({ onReady }: { onReady?: () => void }) {
   return null;
 }
 
-export function StudioWall({ onReady }: StudioWallProps) {
+export function StudioWall({ onReady, onOpenWork, isWorkOpen }: StudioWallProps) {
   const isMotionAllowed = !usePrefersReducedMotion();
   const [currentStop, setCurrentStop] = useState(0);
   const lastWheelStep = useRef(0);
   const swipeStartX = useRef<number | null>(null);
+  // Any input pauses the drift. Set ahead at first, so the drift starts a few seconds after load.
+  const lastInputTime = useRef(0);
+
+  useEffect(() => {
+    lastInputTime.current = performance.now() + DRIFT_START_DELAY_MS;
+    const noteInput = () => (lastInputTime.current = performance.now());
+    INPUT_EVENTS.forEach((type) => window.addEventListener(type, noteInput, { passive: true }));
+    return () => INPUT_EVENTS.forEach((type) => window.removeEventListener(type, noteInput));
+  }, []);
   // Add ?fps to the address to see the frame rate meter.
   const [isFpsMeterShown] = useState(() => new URLSearchParams(window.location.search).has("fps"));
 
@@ -54,15 +70,23 @@ export function StudioWall({ onReady }: StudioWallProps) {
   }, []);
 
   useEffect(() => {
+    if (isWorkOpen) return;
     function handleKey(event: KeyboardEvent) {
       if (event.key === "ArrowRight") goToStop(currentStop + 1);
       if (event.key === "ArrowLeft") goToStop(currentStop - 1);
     }
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [currentStop, goToStop]);
+  }, [currentStop, goToStop, isWorkOpen]);
+
+  // Clicking the painting in front of you opens its details; clicking another walks to it.
+  function handlePaintingSelect(index: number) {
+    if (index + 1 === currentStop) onOpenWork(sceneWorks[index].work.slug);
+    else goToStop(index + 1);
+  }
 
   function handleWheel(event: React.WheelEvent) {
+    if (isWorkOpen) return;
     const now = performance.now();
     const movement = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
     if (Math.abs(movement) < 4 || now - lastWheelStep.current < WHEEL_STEP_DELAY_MS) return;
@@ -89,7 +113,7 @@ export function StudioWall({ onReady }: StudioWallProps) {
         className={styles.canvas}
         camera={{ position: [0, 0.3, 6], fov: 40 }}
         dpr={[1, 1.5]}
-        frameloop={isMotionAllowed ? "always" : "demand"}
+        frameloop={isMotionAllowed && !isWorkOpen ? "always" : "demand"}
       >
         <color attach="background" args={[tokens.color.dark.background.hex]} />
         <ambientLight intensity={0.35} />
@@ -102,7 +126,13 @@ export function StudioWall({ onReady }: StudioWallProps) {
           distance={12}
           color={tokens.color.dark["scene-light"].hex}
         />
-        <CameraRig targetX={stopXPositions[currentStop]} isMotionAllowed={isMotionAllowed} />
+        <CameraRig
+          targetX={stopXPositions[currentStop]}
+          isMotionAllowed={isMotionAllowed}
+          isDriftAllowed={isMotionAllowed && !isWorkOpen}
+          lastInputTime={lastInputTime}
+          onDriftStop={setCurrentStop}
+        />
         <Suspense fallback={null}>
           <StudioRoom />
           {sceneWorks.map((sceneWork, index) => (
@@ -112,6 +142,7 @@ export function StudioWall({ onReady }: StudioWallProps) {
               x={paintingXPositions[index]}
               swayOffset={index * 1.3}
               isMotionAllowed={isMotionAllowed}
+              onSelect={() => handlePaintingSelect(index)}
             />
           ))}
           <LukeFigure isMotionAllowed={isMotionAllowed} />
@@ -127,7 +158,14 @@ export function StudioWall({ onReady }: StudioWallProps) {
           <span className={styles.counter}>
             {String(currentStop).padStart(2, "0")} / {String(lastStop).padStart(2, "0")}
           </span>
-          <span>{currentWork ? currentWork.title : "The studio"}</span>
+          {currentWork ? (
+            <button type="button" className={styles.titleButton} onClick={() => onOpenWork(currentWork.slug)}>
+              {currentWork.title}
+              <span className="visually-hidden">, show details</span>
+            </button>
+          ) : (
+            <span>The studio</span>
+          )}
         </p>
         <button type="button" onClick={() => goToStop(currentStop + 1)} disabled={currentStop === lastStop}>
           → <span className="visually-hidden">Next</span>

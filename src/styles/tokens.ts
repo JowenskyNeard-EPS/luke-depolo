@@ -32,8 +32,8 @@ export const tokens = {
         "hex": "#d64938"
       },
       "focus": {
-        "oklch": "oklch(0.74 0.14 80)",
-        "hex": "#d9a02c"
+        "oklch": "oklch(0.88 0.018 88)",
+        "hex": "#dcd7ca"
       },
       "scene-light": {
         "oklch": "oklch(0.94 0.014 90)",
