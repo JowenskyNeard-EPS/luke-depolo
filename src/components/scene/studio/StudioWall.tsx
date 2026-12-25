@@ -30,7 +30,18 @@ function usePrefersReducedMotion() {
 
 const lastStop = stopXPositions.length - 1;
 
-export function StudioWall() {
+type StudioWallProps = { onReady?: () => void };
+
+// Runs once everything inside Suspense has loaded, on the next frame.
+function ReadySignal({ onReady }: { onReady?: () => void }) {
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => onReady?.());
+    return () => cancelAnimationFrame(frame);
+  }, [onReady]);
+  return null;
+}
+
+export function StudioWall({ onReady }: StudioWallProps) {
   const isMotionAllowed = !usePrefersReducedMotion();
   const [currentStop, setCurrentStop] = useState(0);
   const lastWheelStep = useRef(0);
@@ -104,6 +115,7 @@ export function StudioWall() {
             />
           ))}
           <LukeFigure isMotionAllowed={isMotionAllowed} />
+          <ReadySignal onReady={onReady} />
         </Suspense>
       </Canvas>
 

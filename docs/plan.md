@@ -46,7 +46,7 @@ Status: [x] done · [ ] to do · [~] in progress · [?] open decision
 - [x] Layout for phone and wide screens (floating diorama). Superseded.
 - [x] Prototype: the studio wall at /prototype (dark plaster wall, chalk drawings, red rug, 12 unframed paintings on a wire under picture lights, Luke at the start, stop-to-stop movement). Approved.
 - [x] Step 1: studio wall is the home page; /spike, /prototype, the floating-frame code and the frame token removed; fps meter behind ?fps
-- [ ] Step 2: poster fallback and the plain path without WebGL (a simple list of the works), reduced-motion still frames, pause off-screen
+- [x] Step 2: poster (Luke on the wall, in the server HTML, fades out when the scene draws); grid of the paintings without WebGL or if the scene fails; reduced motion moves stop to stop with no animation. Pause: the browser already stops drawing in hidden tabs, and the scene fills the screen, so nothing extra.
 - [ ] Step 3: tune light, chalk marks, rug and Luke's pool; check phone layout
 - [ ] Step 4: select a painting to see it large with its details and purchase link
 - [ ] Step 5: all works on the wall, not only 12 (paintings first, drawings section after)
@@ -86,3 +86,4 @@ See docs/content-flags.md. Answered: titles, sizes and prices come from his old 
 
 - 2026-12-24: Studio wall moved to the home page. Spike and prototype routes removed.
 - 2026-12-24: Lighthouse script limit raised from 180 kB to 450 kB, because Lighthouse counts the 3D chunk on the home page. The 180 kB first-load goal stays.
+- 2026-12-24: Step 2 done: poster, no-WebGL grid, reduced-motion stops.

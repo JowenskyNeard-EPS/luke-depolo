@@ -1,6 +1,7 @@
 "use client";
 
 import { useFrame, useThree } from "@react-three/fiber";
+import { useEffect } from "react";
 import { MathUtils } from "three";
 import { WALL_Z } from "./studioLayout";
 
@@ -17,6 +18,10 @@ type CameraRigProps = { targetX: number; isMotionAllowed: boolean };
 export function CameraRig({ targetX, isMotionAllowed }: CameraRigProps) {
   const aspectRatio = useThree((state) => state.size.width / state.size.height);
   const distance = aspectRatio < NARROW_MAXIMUM_ASPECT ? NARROW_DISTANCE : WIDE_DISTANCE;
+  const invalidate = useThree((state) => state.invalidate);
+
+  // With reduced motion the canvas draws only on demand: draw once at the new stop.
+  useEffect(() => invalidate(), [targetX, distance, invalidate]);
 
   useFrame((state, delta) => {
     const camera = state.camera;
