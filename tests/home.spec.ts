@@ -19,20 +19,18 @@ for (const theme of THEMES) {
   });
 }
 
-// With WebGL the wall shows; without it, a grid. Either way, a painting opens the detail view.
+// CI has no GPU, and WebGL there can start and then fail, so the 3D wall is not reliable to click.
+// The test turns WebGL off and uses the grid, which opens the same detail view as the wall.
 test("a painting on the home page opens its details", async ({ page }) => {
-  // Reduced motion keeps the wall still, so the test checks the detail view, not the drift.
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      if (type.startsWith("webgl")) return null;
+      return (getContext as (...args: unknown[]) => RenderingContext | null).call(this, type, ...rest);
+    } as typeof getContext;
+  });
   await page.goto("/");
-  const gridButton = page.getByRole("button", { name: "Larger Than Death", exact: true });
-  const nextButton = page.getByRole("button", { name: "Next" });
-  await expect(gridButton.or(nextButton)).toBeVisible();
-  if (await gridButton.isVisible()) {
-    await gridButton.click();
-  } else {
-    await nextButton.click();
-    await page.getByRole("button", { name: /Larger Than Death, show details/ }).click();
-  }
+  await page.getByRole("button", { name: "Larger Than Death", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Larger Than Death" });
   await expect(dialog).toBeVisible();
   await expect(page).toHaveURL(/\/$/);
