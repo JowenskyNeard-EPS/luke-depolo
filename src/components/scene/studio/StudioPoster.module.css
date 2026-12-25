@@ -1,11 +1,11 @@
-/* Sizes match the 3D camera: Luke fills about 78% of the height on wide screens, 52% on narrow ones. */
+/* Sizes match the 3D camera: the print fills about 51% of the height on wide screens, 36% on narrow ones. */
 .poster {
   position: fixed;
   z-index: 1;
   inset: 0;
   background:
     radial-gradient(
-      ellipse 40% 55% at 50% 52%,
+      ellipse 40% 55% at 50% 40%,
       color-mix(in oklch, var(--color-scene-glow) 14%, transparent),
       transparent
     ),
@@ -18,21 +18,19 @@
   opacity: 0;
 }
 
-.figure {
+.print {
   position: absolute;
-  top: 58.5%;
+  top: 49%;
   left: 50%;
   width: auto;
-  height: 78vh;
+  height: 51vh;
   transform: translate(-50%, -50%);
-  /* Darker, to match Luke under the scene's lights. */
-  filter: brightness(0.6);
+  filter: brightness(0.85);
 }
 
 @media (max-aspect-ratio: 4/5) {
-  .figure {
-    top: 55.5%;
-    height: 52vh;
+  .print {
+    height: 36vh;
   }
 }
 

@@ -18,7 +18,8 @@ const DRIFT_SPEED = 0.25; // world units per second; about 12 seconds from one p
 const DRIFT_EASING = 0.8; // how fast the drift speeds up and slows down
 const DRIFT_IDLE_MS = 1500;
 const DRIFT_TURN_REST_MS = 2000;
-const firstStopX = stopXPositions[0];
+// The drift walks the gallery only: from the first painting to the last, never back into Luke's room.
+const firstStopX = stopXPositions[1];
 const lastStopX = stopXPositions[stopXPositions.length - 1];
 
 function nearestStop(x: number) {

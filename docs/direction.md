@@ -22,13 +22,15 @@ Dark, mystical and edgy. Skulls, a graveyard feel, raw and expressive brushwork.
 
 ## The studio wall (opening scene and gallery)
 You start in front of Luke in his dark studio, then walk along one long wall where his paintings hang.
-- Luke stands at the start of the wall in a warm pool of light. He looks toward the cursor; drag him and he drifts back.
+- **Luke's room (the opening):** his photograph alone, as a large flat print on the wall, waist up in his blazer, graded to the room (desaturated, warm umber, deep blacks, grain). The crowd behind him in the original photo is blurred into the dark, so no other guest is recognizable. Nothing moves until the visitor presses the arrow.
+- **Into the gallery:** the first arrow walks the camera past a partition, like going through a doorway into the next room. The wire, the clips and the paintings start on the other side. The left arrow from the first painting walks back to Luke.
+- **The slow walk** happens only in the gallery: when idle, the camera drifts along the paintings and back.
 - The wall is rough dark plaster. His charcoal drawings appear on it as faint chalk lines, like an artist's marks on his own wall.
 - His red rug runs along the floor.
 - Paintings hang from a wire by two clips, with no frames, each under a small picture light. They swing a little.
 - Light pools are painted into the wall texture, not real lights, so the scene stays fast on phones.
 - Scroll, swipe, arrow keys or the previous and next buttons move from stop to stop. A counter and the real title show the current painting.
-- Reference: Mark Staples' 3D gallery (markys11.co.uk) for the walkable room, a clothesline gallery for unframed works on a wire.
+- Reference: a gallery wall of large unframed prints (Luke's print), Mark Staples' 3D gallery (markys11.co.uk) for the walkable room, a clothesline gallery for unframed works on a wire.
 
 ## The archive (all works) and the detail view
 The wall is the experience. The archive is the quick way to look through everything Luke has made.

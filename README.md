@@ -1,7 +1,7 @@
 # Luke DePolo
 
 Showroom site for the painter Luke DePolo (Charleston, SC): oil paintings and charcoal drawings.
-The home page is a 3D studio wall. You start in front of Luke, then walk along a dark plaster wall where his paintings hang from a wire under small picture lights.
+The home page is a 3D studio wall. You start in a small room with Luke's photograph, then walk through into the gallery, where his paintings hang from a wire under small picture lights.
 
 ## Stack
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript (strict), CSS Modules. No Tailwind.
@@ -34,10 +34,10 @@ The home page is a 3D studio wall. You start in front of Luke, then walk along a
 Add `?fps` to the address to see the frame rate meter.
 
 ## How the studio wall works
-- **Poster:** a still of Luke on the wall, in the server HTML, so something shows at once. It fades out when the 3D scene has drawn.
+- **Poster:** a still of Luke's print on the wall, in the server HTML, so something shows at once. It fades out when the 3D scene has drawn.
 - **Scene:** loads only if the browser can create a WebGL context. If it fails, an error boundary shows the grid instead of an error page.
 - **Light:** the pools of light are painted into the wall texture, not real lights, so the scene stays fast on phones.
-- **Movement:** scroll, swipe, arrow keys or the buttons move from stop to stop. When idle, the camera drifts slowly along the wall.
+- **Movement:** scroll, swipe, arrow keys or the buttons move from stop to stop. In the gallery, when idle, the camera drifts slowly along the paintings.
 - **Reduced motion:** no sway and no glide. The camera jumps from stop to stop.
 
 ## Folders

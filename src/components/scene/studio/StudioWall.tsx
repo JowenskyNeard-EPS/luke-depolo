@@ -4,10 +4,10 @@ import { Canvas } from "@react-three/fiber";
 import { Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { tokens } from "@/styles/tokens";
 import { FpsMeter } from "../FpsMeter";
-import { LukeFigure } from "../LukeFigure";
 import { sceneWorks } from "../sceneWorks";
 import { CameraRig } from "./CameraRig";
 import { HangingPainting } from "./HangingPainting";
+import { LukePrint } from "./LukePrint";
 import { StudioRoom } from "./StudioRoom";
 import { paintingXPositions, stopXPositions } from "./studioLayout";
 import styles from "./StudioWall.module.css";
@@ -36,7 +36,6 @@ type StudioWallProps = {
   isWorkOpen: boolean;
 };
 
-const DRIFT_START_DELAY_MS = 4000; // let the visitor take in Luke before the walk starts
 const INPUT_EVENTS = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
 
 // Runs once everything inside Suspense has loaded, on the next frame.
@@ -53,11 +52,11 @@ export function StudioWall({ onReady, onOpenWork, isWorkOpen }: StudioWallProps)
   const [currentStop, setCurrentStop] = useState(0);
   const lastWheelStep = useRef(0);
   const swipeStartX = useRef<number | null>(null);
-  // Any input pauses the drift. Set ahead at first, so the drift starts a few seconds after load.
+  // Any input pauses the drift in the gallery.
   const lastInputTime = useRef(0);
 
   useEffect(() => {
-    lastInputTime.current = performance.now() + DRIFT_START_DELAY_MS;
+    lastInputTime.current = performance.now();
     const noteInput = () => (lastInputTime.current = performance.now());
     INPUT_EVENTS.forEach((type) => window.addEventListener(type, noteInput, { passive: true }));
     return () => INPUT_EVENTS.forEach((type) => window.removeEventListener(type, noteInput));
@@ -129,7 +128,8 @@ export function StudioWall({ onReady, onOpenWork, isWorkOpen }: StudioWallProps)
         <CameraRig
           targetX={stopXPositions[currentStop]}
           isMotionAllowed={isMotionAllowed}
-          isDriftAllowed={isMotionAllowed && !isWorkOpen}
+          // The slow walk only happens in the gallery, after the visitor has walked in with the arrow.
+          isDriftAllowed={isMotionAllowed && !isWorkOpen && currentStop > 0}
           lastInputTime={lastInputTime}
           onDriftStop={setCurrentStop}
         />
@@ -145,7 +145,7 @@ export function StudioWall({ onReady, onOpenWork, isWorkOpen }: StudioWallProps)
               onSelect={() => handlePaintingSelect(index)}
             />
           ))}
-          <LukeFigure isMotionAllowed={isMotionAllowed} />
+          <LukePrint />
           <ReadySignal onReady={onReady} />
         </Suspense>
       </Canvas>
