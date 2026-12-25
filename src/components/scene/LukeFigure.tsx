@@ -8,7 +8,8 @@ import { SrgbTextureLoader } from "./SrgbTextureLoader";
 const FIGURE_HEIGHT = 3.4;
 const FIGURE_ASPECT = 636 / 1182; // public/scene/luke.webp
 const HOME_POSITION = new Vector3(0, -0.2, 0);
-const LOOK_STRENGTH = { sideways: 0.35, upDown: 0.12 };
+const LOOK_STRENGTH = { sideways: 0.15, upDown: 0.05 };
+const LOOK_EASING = 1.5; // how fast he turns toward the pointer; lower is calmer
 const SPRING_STIFFNESS = 18;
 const SPRING_DAMPING = 0.86;
 const FLOAT_HEIGHT = 0.06;
@@ -67,8 +68,9 @@ export function LukeFigure({ isMotionAllowed }: LukeFigureProps) {
     mesh.position.add(velocity.current.clone().multiplyScalar(seconds * 10));
 
     // He turns a little toward the pointer, and leans with the drag.
-    mesh.rotation.y = MathUtils.lerp(mesh.rotation.y, state.pointer.x * LOOK_STRENGTH.sideways, 0.08);
-    mesh.rotation.x = MathUtils.lerp(mesh.rotation.x, -state.pointer.y * LOOK_STRENGTH.upDown, 0.08);
+    const lookBlend = 1 - Math.exp(-LOOK_EASING * seconds);
+    mesh.rotation.y = MathUtils.lerp(mesh.rotation.y, state.pointer.x * LOOK_STRENGTH.sideways, lookBlend);
+    mesh.rotation.x = MathUtils.lerp(mesh.rotation.x, -state.pointer.y * LOOK_STRENGTH.upDown, lookBlend);
     mesh.rotation.z = MathUtils.lerp(mesh.rotation.z, -velocity.current.x * 0.04, 0.1);
   });
 

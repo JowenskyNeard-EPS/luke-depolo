@@ -17,10 +17,11 @@ type HangingPaintingProps = {
   x: number;
   swayOffset: number;
   isMotionAllowed: boolean;
+  onSelect?: () => void;
 };
 
 // A painting with no frame, hanging from the wire by two clips, under a small picture light.
-export function HangingPainting({ sceneWork, x, swayOffset, isMotionAllowed }: HangingPaintingProps) {
+export function HangingPainting({ sceneWork, x, swayOffset, isMotionAllowed, onSelect }: HangingPaintingProps) {
   const texture = useLoader(SrgbTextureLoader, sceneWork.textureUrl);
   const swing = useRef<Group>(null);
   const width = PAINTING_HEIGHT * sceneWork.aspectRatio;
@@ -51,7 +52,15 @@ export function HangingPainting({ sceneWork, x, swayOffset, isMotionAllowed }: H
             <meshBasicMaterial color={CLIP_COLOR} />
           </mesh>
         ))}
-        <mesh position={[0, PAINTING_CENTER_Y - WIRE_Y, 0.01]}>
+        <mesh
+          position={[0, PAINTING_CENTER_Y - WIRE_Y, 0.01]}
+          onClick={(event) => {
+            event.stopPropagation();
+            onSelect?.();
+          }}
+          onPointerOver={() => (document.body.style.cursor = onSelect ? "pointer" : "auto")}
+          onPointerOut={() => (document.body.style.cursor = "auto")}
+        >
           <planeGeometry args={[width, PAINTING_HEIGHT]} />
           <meshBasicMaterial map={texture} color={LIGHT_COLOR} toneMapped={false} />
         </mesh>

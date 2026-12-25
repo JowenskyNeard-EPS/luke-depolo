@@ -56,6 +56,8 @@ Templates and reference sites are reference only. Nothing is copied in.
 - [x] Step 1: studio wall is the home page; /spike, /prototype, the floating-frame code and the frame token removed; fps meter behind ?fps
 - [x] Step 2: poster (Luke on the wall, in the server HTML, fades out when the scene draws); grid of the paintings without WebGL or if the scene fails; reduced motion moves stop to stop with no animation. Pause: the browser already stops drawing in hidden tabs, and the scene fills the screen, so nothing extra.
 - [ ] Step 3: tune light, chalk marks, rug and Luke's pool; check phone layout
+- [x] Wall drifts slowly along the paintings when idle (starts after 4 s, pauses on input, turns at the ends)
+- [ ] Luke at the start of the wall: revisit. Tried and dropped: leaning out of a canvas, charcoal legs, stepping out of a canvas, a chest-up puppet from the brushes photo, his self-portrait "Me" taped to the wall. The current photo cutout stays for now.
 - [ ] Step 4: moved to Phase 4 (archive and detail view)
 - [ ] Step 5: all works on the wall, not only 12. Revisit after the archive: the wall may stay a selection, with the archive showing everything
 
@@ -64,10 +66,10 @@ Templates and reference sites are reference only. Nothing is copied in.
 
 ## Phase 4: Archive and detail view
 See "The archive" in docs/direction.md.
-- [ ] Prototype on its own branch: `/works` grid (true proportions, dark, soft edges, filters) and `/works/[slug]`
+- [ ] Prototype on its own branch: `/works` grid (true proportions, dark, soft edges, filters) and `/works/[slug]` (built, in review)
 - [ ] Detail view: large image, caption, price and Buy only for works for sale, thumbnail strip, arrows and Escape
 - [ ] Detail opens over the archive without a page load; a direct link opens the full page
-- [ ] Wall: selecting a painting opens the same detail view
+- [x] Wall: selecting a painting opens the same detail view (arrows move through the 12 wall works; the address stays on the wall)
 - [ ] Way in from the wall: scroll down or the Wall / Archive switch; the name moves into the header (reduced motion: no movement)
 - [ ] Tests: Playwright and axe for filters, opening a work, arrows, Escape. Lighthouse covers /works.
 - [ ] Questions for Luke before launch: sizes for 20 drawings, where the nudes go
@@ -107,3 +109,6 @@ See docs/content-flags.md. Answered: titles, sizes and prices come from his old 
 - 2026-12-24: Step 2 done: poster, no-WebGL grid, reduced-motion stops.
 - 2026-12-24: Added the rule for ideas from outside sources. The painting detail prototype was tried and dropped; step 4 is still open.
 - 2026-12-25: Added the archive direction (all works, filters, detail view). Step 4 moved into it as Phase 4.
+- 2026-12-25: Archive prototype built: /works with filters, detail over the archive, full work pages, thumbnail strip, tests. Lighthouse now also checks /works.
+- 2026-12-25: Wall paintings open the detail view. Camera lean and Luke's turn toward the pointer made calmer.
+- 2026-12-25: Wall drift added. Luke at the start: all variants dropped, to revisit; prototypes removed. Archive work count removed.

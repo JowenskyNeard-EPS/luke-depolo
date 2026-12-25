@@ -27,7 +27,9 @@ The home page is a 3D studio wall. You start in front of Luke, then walk along a
 ## Pages
 | Route | What it is |
 |---|---|
-| `/` | The studio wall. Shows a poster first, then the 3D scene. Without WebGL, a grid of the paintings |
+| `/` | The studio wall. Shows a poster first, then the 3D scene. Without WebGL, a grid of the paintings. Selecting a painting opens its details |
+| `/works` | The archive: all works, filters, and a detail view over the grid |
+| `/works/[slug]` | One work, as a full page |
 
 Add `?fps` to the address to see the frame rate meter.
 
@@ -35,12 +37,12 @@ Add `?fps` to the address to see the frame rate meter.
 - **Poster:** a still of Luke on the wall, in the server HTML, so something shows at once. It fades out when the 3D scene has drawn.
 - **Scene:** loads only if the browser can create a WebGL context. If it fails, an error boundary shows the grid instead of an error page.
 - **Light:** the pools of light are painted into the wall texture, not real lights, so the scene stays fast on phones.
-- **Movement:** scroll, swipe, arrow keys or the buttons move from stop to stop.
+- **Movement:** scroll, swipe, arrow keys or the buttons move from stop to stop. When idle, the camera drifts slowly along the wall.
 - **Reduced motion:** no sway and no glide. The camera jumps from stop to stop.
 
 ## Folders
 - `src/app`: routes, global CSS and fonts
-- `src/components`: atomic design (atoms, molecules, organisms, templates)
+- `src/components`: atomic design (atoms, molecules, organisms, templates). `organisms/Archive` and `organisms/WorkDetail` hold the archive and the detail view
 - `src/components/scene`: all three.js code. `studio/` holds the wall
 - `src/content`: `works.json` (100 works) and `site.json`, with types
 - `src/styles`: generated tokens. Do not edit by hand
@@ -53,7 +55,7 @@ Add `?fps` to the address to see the frame rate meter.
 ## CI
 Every pull request runs three jobs:
 1. **Checks:** typecheck, lint, tokens:check, content:check, unit tests and a production build.
-2. **Browser tests:** Playwright in the pinned Playwright Docker image. axe in both themes, every work image served.
+2. **Browser tests:** Playwright in the pinned Playwright Docker image. axe in both themes, every work image served, the archive and the detail view.
 3. **Lighthouse (mobile):** performance and accessibility 95+, best practices and SEO 90+, all scripts under 450 kB.
 
 ## Working rules

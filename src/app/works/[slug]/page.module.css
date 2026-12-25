@@ -1,0 +1,31 @@
+.header {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3);
+}
+
+.name {
+  color: var(--color-text);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-lead);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-small);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+}

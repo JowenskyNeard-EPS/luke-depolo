@@ -18,3 +18,22 @@ for (const theme of THEMES) {
     expect(results.violations).toEqual([]);
   });
 }
+
+// CI has no GPU, and WebGL there can start and then fail, so the 3D wall is not reliable to click.
+// The test turns WebGL off and uses the grid, which opens the same detail view as the wall.
+test("a painting on the home page opens its details", async ({ page }) => {
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      if (type.startsWith("webgl")) return null;
+      return (getContext as (...args: unknown[]) => RenderingContext | null).call(this, type, ...rest);
+    } as typeof getContext;
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Larger Than Death", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Larger Than Death" });
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});
