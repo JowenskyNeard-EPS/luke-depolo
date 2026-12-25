@@ -38,6 +38,18 @@ export const tokens = {
       "frame": {
         "oklch": "oklch(0.74 0.14 80)",
         "hex": "#d9a02c"
+      },
+      "scene-light": {
+        "oklch": "oklch(0.94 0.014 90)",
+        "hex": "#efebe1"
+      },
+      "scene-glow": {
+        "oklch": "oklch(0.74 0.14 80)",
+        "hex": "#d9a02c"
+      },
+      "wall": {
+        "oklch": "oklch(0.17 0.01 40)",
+        "hex": "#130e0c"
       }
     },
     "light": {
@@ -76,6 +88,18 @@ export const tokens = {
       "frame": {
         "oklch": "oklch(0.46 0.035 62)",
         "hex": "#675444"
+      },
+      "scene-light": {
+        "oklch": "oklch(0.94 0.014 90)",
+        "hex": "#efebe1"
+      },
+      "scene-glow": {
+        "oklch": "oklch(0.74 0.14 80)",
+        "hex": "#d9a02c"
+      },
+      "wall": {
+        "oklch": "oklch(0.17 0.01 40)",
+        "hex": "#130e0c"
       }
     }
   },

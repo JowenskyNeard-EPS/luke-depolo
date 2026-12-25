@@ -1,0 +1,126 @@
+"use client";
+
+import { Canvas } from "@react-three/fiber";
+import { Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { tokens } from "@/styles/tokens";
+import { FpsMeter } from "../FpsMeter";
+import { LukeFigure } from "../LukeFigure";
+import { sceneWorks } from "../sceneWorks";
+import { CameraRig } from "./CameraRig";
+import { HangingPainting } from "./HangingPainting";
+import { StudioRoom } from "./StudioRoom";
+import { paintingXPositions, stopXPositions } from "./studioLayout";
+import styles from "./StudioPrototype.module.css";
+
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const WHEEL_STEP_DELAY_MS = 650;
+const SWIPE_MINIMUM_PIXELS = 40;
+
+function usePrefersReducedMotion() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia(REDUCED_MOTION_QUERY);
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
+    () => false,
+  );
+}
+
+const lastStop = stopXPositions.length - 1;
+
+export function StudioPrototype() {
+  const isMotionAllowed = !usePrefersReducedMotion();
+  const [currentStop, setCurrentStop] = useState(0);
+  const lastWheelStep = useRef(0);
+  const swipeStartX = useRef<number | null>(null);
+
+  const goToStop = useCallback((stop: number) => {
+    setCurrentStop(Math.max(0, Math.min(lastStop, stop)));
+  }, []);
+
+  useEffect(() => {
+    function handleKey(event: KeyboardEvent) {
+      if (event.key === "ArrowRight") goToStop(currentStop + 1);
+      if (event.key === "ArrowLeft") goToStop(currentStop - 1);
+    }
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [currentStop, goToStop]);
+
+  function handleWheel(event: React.WheelEvent) {
+    const now = performance.now();
+    const movement = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (Math.abs(movement) < 4 || now - lastWheelStep.current < WHEEL_STEP_DELAY_MS) return;
+    lastWheelStep.current = now;
+    goToStop(currentStop + (movement > 0 ? 1 : -1));
+  }
+
+  function handleTouchStart(event: React.TouchEvent) {
+    swipeStartX.current = event.touches[0].clientX;
+  }
+
+  function handleTouchEnd(event: React.TouchEvent) {
+    if (swipeStartX.current === null) return;
+    const distance = event.changedTouches[0].clientX - swipeStartX.current;
+    if (Math.abs(distance) > SWIPE_MINIMUM_PIXELS) goToStop(currentStop + (distance < 0 ? 1 : -1));
+    swipeStartX.current = null;
+  }
+
+  const currentWork = currentStop > 0 ? sceneWorks[currentStop - 1].work : null;
+
+  return (
+    <div className={styles.stage} onWheel={handleWheel} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+      <Canvas
+        className={styles.canvas}
+        camera={{ position: [0, 0.3, 6], fov: 40 }}
+        dpr={[1, 1.5]}
+        frameloop={isMotionAllowed ? "always" : "demand"}
+      >
+        <color attach="background" args={[tokens.color.dark.background.hex]} />
+        <ambientLight intensity={0.35} />
+        <spotLight
+          position={[0.4, 4.5, 3]}
+          angle={0.45}
+          penumbra={1}
+          intensity={28}
+          decay={2}
+          distance={12}
+          color={tokens.color.dark["scene-light"].hex}
+        />
+        <CameraRig targetX={stopXPositions[currentStop]} isMotionAllowed={isMotionAllowed} />
+        <Suspense fallback={null}>
+          <StudioRoom />
+          {sceneWorks.map((sceneWork, index) => (
+            <HangingPainting
+              key={sceneWork.work.slug}
+              sceneWork={sceneWork}
+              x={paintingXPositions[index]}
+              swayOffset={index * 1.3}
+              isMotionAllowed={isMotionAllowed}
+            />
+          ))}
+          <LukeFigure isMotionAllowed={isMotionAllowed} />
+        </Suspense>
+      </Canvas>
+
+      <p className={styles.artistName}>Luke DePolo</p>
+      <nav className={styles.controls} aria-label="Walk along the wall">
+        <button type="button" onClick={() => goToStop(currentStop - 1)} disabled={currentStop === 0}>
+          ← <span className="visually-hidden">Previous</span>
+        </button>
+        <p className={styles.caption} aria-live="polite">
+          <span className={styles.counter}>
+            {String(currentStop).padStart(2, "0")} / {String(lastStop).padStart(2, "0")}
+          </span>
+          <span>{currentWork ? currentWork.title : "The studio"}</span>
+        </p>
+        <button type="button" onClick={() => goToStop(currentStop + 1)} disabled={currentStop === lastStop}>
+          → <span className="visually-hidden">Next</span>
+        </button>
+      </nav>
+      <FpsMeter />
+    </div>
+  );
+}
