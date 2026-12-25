@@ -1,0 +1,103 @@
+.dialog {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+}
+
+.dialog::backdrop {
+  background: transparent;
+}
+
+.sheet {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: center;
+  min-height: 100%;
+  padding: var(--space-7) var(--space-3) var(--space-5);
+}
+
+@media (min-width: 48rem) {
+  .sheet {
+    grid-template-columns: 3fr 2fr;
+    gap: var(--space-7);
+    padding: var(--space-6) var(--space-7);
+  }
+}
+
+.close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  min-height: 2.75rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-small);
+  cursor: pointer;
+}
+
+.imageArea {
+  display: flex;
+  justify-content: center;
+}
+
+.image {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 80dvh;
+}
+
+.text {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.text p {
+  margin: 0;
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-title);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.price {
+  margin-top: var(--space-3);
+}
+
+.buy {
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+/* Each line slides up inside its own mask. */
+.lineMask {
+  display: block;
+  overflow: hidden;
+  /* Room for the focus outline inside the mask. */
+  margin: calc(var(--space-1) * -1);
+  padding: var(--space-1);
+}
+
+.line {
+  display: block;
+}

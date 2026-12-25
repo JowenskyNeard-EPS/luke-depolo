@@ -40,6 +40,14 @@ Status: [x] done · [ ] to do · [~] in progress · [?] open decision
 - [ ] Palette sampled from the paintings
 - [x] Three directions for the opening scene: picked B, floating diorama (real 3D rug, chair and framed paintings, Luke as a cutout figure)
 
+## Rule: ideas from outside sources
+Templates and reference sites are reference only. Nothing is copied in.
+- Built first as a prototype on its own branch and page; the home page stays untouched.
+- Written by us, for this stack: tokens only, content rules respected.
+- No new packages, no outside scripts, fonts or media URLs.
+- Passes every local check and every CI job (Playwright, axe, Lighthouse).
+- Reviewed by Sky on laptop and phone. Only after his OK does it move into the home page, in its own PR.
+
 ## Phase 3: Studio wall (opening scene and gallery)
 - [x] Brief and direction written
 - [x] Spike: floating diorama at /spike, lowest 60 fps on laptop and iPhone. Direction later changed.
@@ -48,7 +56,7 @@ Status: [x] done · [ ] to do · [~] in progress · [?] open decision
 - [x] Step 1: studio wall is the home page; /spike, /prototype, the floating-frame code and the frame token removed; fps meter behind ?fps
 - [x] Step 2: poster (Luke on the wall, in the server HTML, fades out when the scene draws); grid of the paintings without WebGL or if the scene fails; reduced motion moves stop to stop with no animation. Pause: the browser already stops drawing in hidden tabs, and the scene fills the screen, so nothing extra.
 - [ ] Step 3: tune light, chalk marks, rug and Luke's pool; check phone layout
-- [ ] Step 4: select a painting to see it large with its details and purchase link
+- [ ] Step 4: select a painting to see it large with its details and purchase link. Prototype at /prototype/detail
 - [ ] Step 5: all works on the wall, not only 12 (paintings first, drawings section after)
 
 ## Cleanup
@@ -87,3 +95,4 @@ See docs/content-flags.md. Answered: titles, sizes and prices come from his old 
 - 2026-12-24: Studio wall moved to the home page. Spike and prototype routes removed.
 - 2026-12-24: Lighthouse script limit raised from 180 kB to 450 kB, because Lighthouse counts the 3D chunk on the home page. The 180 kB first-load goal stays.
 - 2026-12-24: Step 2 done: poster, no-WebGL grid, reduced-motion stops.
+- 2026-12-24: Added the rule for ideas from outside sources. Step 4 starts as a prototype at /prototype/detail.

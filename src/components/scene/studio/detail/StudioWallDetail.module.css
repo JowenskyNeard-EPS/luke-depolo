@@ -1,0 +1,88 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  background: var(--color-background);
+}
+
+.canvas {
+  touch-action: pan-y;
+}
+
+.controls {
+  position: fixed;
+  bottom: var(--space-4);
+  left: 50%;
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  transform: translateX(-50%);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-small);
+}
+
+.arrow {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.caption {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  min-width: 14rem;
+}
+
+.counter {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The title slides up through this mask when the stop changes. */
+.titleMask {
+  display: inline-flex;
+  overflow: hidden;
+  padding: var(--space-1);
+}
+
+.titleRise {
+  display: inline-block;
+  animation: rise var(--duration-slow) var(--easing-enter) both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+.titleButton {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titleRise {
+    animation: none;
+  }
+}
