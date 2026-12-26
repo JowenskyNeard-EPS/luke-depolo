@@ -17,6 +17,14 @@ export const PARTITION_X = 1.9;
 export const PARTITION_DEPTH = 5.2; // from the main wall toward the camera
 export const PARTITION_THICKNESS = 0.18;
 
+// Walk prototype: the room closes at the back, and the partition reaches it, with a door in it.
+export const BACK_WALL_Z = 8.5;
+export const DOOR_CENTER_Z = 3.2; // in front of you as you turn right from Luke's print
+export const DOOR_WIDTH = 2.0; // wide enough to walk through without aiming
+export const DOOR_HEIGHT = 2.6;
+export const DOOR_NEAR_Z = DOOR_CENTER_Z - DOOR_WIDTH / 2;
+export const DOOR_FAR_Z = DOOR_CENTER_Z + DOOR_WIDTH / 2;
+
 // Luke's photograph, mounted flat on the wall like a gallery print.
 export const PRINT_HEIGHT = 2.6;
 export const PRINT_WIDTH = PRINT_HEIGHT * (960 / 1200); // public/scene/luke-print.webp

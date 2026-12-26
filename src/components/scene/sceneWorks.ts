@@ -23,12 +23,17 @@ export type SceneWork = {
   aspectRatio: number;
 };
 
+// Every painting has a smaller copy for the 3D scene in public/scene/frames/ (longest side 768 px).
+export function toSceneWork(work: Work): SceneWork {
+  return {
+    work,
+    textureUrl: `/scene/frames/${work.slug}.webp`,
+    aspectRatio: work.image.width / work.image.height,
+  };
+}
+
 export const sceneWorks: SceneWork[] = SCENE_SLUGS.map((slug) => {
   const work = works.find((candidate) => candidate.slug === slug);
   if (!work) throw new Error(`Scene work "${slug}" is not in works.json.`);
-  return {
-    work,
-    textureUrl: `/scene/frames/${slug}.webp`,
-    aspectRatio: work.image.width / work.image.height,
-  };
+  return toSceneWork(work);
 });

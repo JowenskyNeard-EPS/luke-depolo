@@ -1,0 +1,15 @@
+/* Desktop: the keys walk; the pointer only clicks paintings. */
+.canvasKeys {
+  touch-action: none;
+}
+
+.canvas {
+  touch-action: none;
+  cursor: grab;
+}
+
+/* The arrows sit over a 3D room that can be dark or bright, so they get a backing that reads on both. */
+.controls > button {
+  background: color-mix(in oklch, var(--color-background) 70%, transparent);
+  border-color: var(--color-text-muted);
+}

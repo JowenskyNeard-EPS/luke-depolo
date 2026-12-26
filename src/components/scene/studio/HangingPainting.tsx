@@ -6,7 +6,7 @@ import { Group } from "three";
 import { tokens } from "@/styles/tokens";
 import type { SceneWork } from "../sceneWorks";
 import { SrgbTextureLoader } from "../SrgbTextureLoader";
-import { LIGHT_Y, PAINTING_CENTER_Y, PAINTING_HEIGHT, WALL_Z, WIRE_Y } from "./studioLayout";
+import { BACK_WALL_Z, LIGHT_Y, PAINTING_CENTER_Y, PAINTING_HEIGHT, WALL_END_X, WALL_Z, WIRE_Y } from "./studioLayout";
 
 const CLIP_COLOR = tokens.color.dark["text-muted"].hex;
 const FIXTURE_COLOR = tokens.color.dark["surface-raised"].hex;
@@ -15,13 +15,30 @@ const LIGHT_COLOR = tokens.color.dark["scene-light"].hex;
 type HangingPaintingProps = {
   sceneWork: SceneWork;
   x: number;
+  // Walk prototype: the back wall faces the main wall; the end wall closes the far end of the gallery.
+  // On the end wall, `x` is the position along it (z).
+  wall?: "main" | "back" | "end";
   swayOffset: number;
   isMotionAllowed: boolean;
   onSelect?: () => void;
 };
 
+const WALL_TURNS = { main: 0, back: Math.PI, end: -Math.PI / 2 };
+
+function wallPosition(wall: "main" | "back" | "end", along: number): [number, number, number] {
+  if (wall === "end") return [WALL_END_X - 0.05, 0, along];
+  return [along, 0, wall === "back" ? BACK_WALL_Z - 0.05 : WALL_Z + 0.05];
+}
+
 // A painting with no frame, hanging from the wire by two clips, under a small picture light.
-export function HangingPainting({ sceneWork, x, swayOffset, isMotionAllowed, onSelect }: HangingPaintingProps) {
+export function HangingPainting({
+  sceneWork,
+  x,
+  wall = "main",
+  swayOffset,
+  isMotionAllowed,
+  onSelect,
+}: HangingPaintingProps) {
   const texture = useLoader(SrgbTextureLoader, sceneWork.textureUrl);
   const swing = useRef<Group>(null);
   const width = PAINTING_HEIGHT * sceneWork.aspectRatio;
@@ -33,7 +50,7 @@ export function HangingPainting({ sceneWork, x, swayOffset, isMotionAllowed, onS
   });
 
   return (
-    <group position={[x, 0, WALL_Z + 0.05]}>
+    <group position={wallPosition(wall, x)} rotation={[0, WALL_TURNS[wall], 0]}>
       {/* Picture light above the painting */}
       <mesh position={[0, LIGHT_Y, 0.08]}>
         <boxGeometry args={[0.7, 0.05, 0.1]} />
@@ -56,6 +73,7 @@ export function HangingPainting({ sceneWork, x, swayOffset, isMotionAllowed, onS
           position={[0, PAINTING_CENTER_Y - WIRE_Y, 0.01]}
           onClick={(event) => {
             event.stopPropagation();
+            if (event.delta > 6) return; // a drag to look around, not a click
             onSelect?.();
           }}
           onPointerOver={() => (document.body.style.cursor = onSelect ? "pointer" : "auto")}
