@@ -9,6 +9,7 @@ import { BACK_WALL_Z, FLOOR_Y, WALL_END_X, WALL_START_X, WALL_Z } from "../studi
 import wallStyles from "../studio/StudioWall.module.css";
 import { AUTO_WALK_SPEED, FirstPersonRig, type WalkRoute } from "./FirstPersonRig";
 import { GalleryDoor } from "./GalleryDoor";
+import { WalkGuide } from "./WalkGuide";
 import { LukeScreen, SCREEN_CENTER_Y, SCREEN_WIDTH } from "./LukeScreen";
 import styles from "./GalleryWalk.module.css";
 import {
@@ -25,6 +26,7 @@ import {
 } from "./walkLayout";
 import { mainWallXs, walkPaintings } from "./walkWorks";
 
+const WALKING_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const NEAR_ENOUGH_TO_OPEN = 1.5; // tablets: a tap on a painting this close opens it; farther away walks to it
 const SCREEN = { x: LUKE_ROOM_X, y: SCREEN_CENTER_Y, width: SCREEN_WIDTH };
@@ -77,6 +79,19 @@ export function GalleryWalk({ input, onReady, onOpenWork, isWorkOpen }: GalleryW
   const position = useRef<Point>(START_POSITION);
   const lastInputTime = useRef(0);
   const [currentStop, setCurrentStop] = useState(0);
+  // How to walk the room: shown on arrival, closed by its button, Escape or the first step.
+  const [isGuideOpen, setIsGuideOpen] = useState(true);
+  const closeGuide = useCallback(() => setIsGuideOpen(false), []);
+  const openGuide = useCallback(() => setIsGuideOpen(true), []);
+  useEffect(() => {
+    if (!isGuideOpen) return;
+    function handleFirstStep(event: KeyboardEvent) {
+      if (WALKING_KEYS.has(event.code)) setIsGuideOpen(false);
+    }
+    window.addEventListener("keydown", handleFirstStep);
+    return () => window.removeEventListener("keydown", handleFirstStep);
+  }, [isGuideOpen]);
+
   // The gallery's paintings start loading only once Luke's room is on screen, in the background,
   // so they never slow down the first view.
   const [isLukesRoomShown, setIsLukesRoomShown] = useState(false);
@@ -200,11 +215,7 @@ export function GalleryWalk({ input, onReady, onOpenWork, isWorkOpen }: GalleryW
         </Suspense>
       </Canvas>
 
-      <p className={styles.hint}>
-        {input === "keys"
-          ? "Arrow keys or W A S D to walk · Shift to run · click a painting"
-          : "Tap the floor to walk · tap a painting"}
-      </p>
+      <WalkGuide input={input} isOpen={isGuideOpen} onClose={closeGuide} onOpen={openGuide} />
 
       <nav className={`${wallStyles.controls} ${styles.controls}`} aria-label="Walk along the wall">
         <button type="button" onClick={() => goToStop(currentStop - 1)} disabled={currentStop === 0}>

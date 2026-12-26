@@ -8,20 +8,6 @@
   cursor: grab;
 }
 
-.hint {
-  position: fixed;
-  top: var(--space-3);
-  left: 50%;
-  margin: 0;
-  transform: translateX(-50%);
-  color: var(--color-text-muted);
-  font-family: var(--font-family-body);
-  font-size: var(--font-size-small);
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
 /* The arrows sit over a 3D room that can be dark or bright, so they get a backing that reads on both. */
 .controls > button {
   background: color-mix(in oklch, var(--color-background) 70%, transparent);
