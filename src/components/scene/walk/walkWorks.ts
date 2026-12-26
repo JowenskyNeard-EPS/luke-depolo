@@ -25,18 +25,32 @@ const wallSpans: Record<Wall, [number, number]> = {
   end: [WALL_Z + CORNER_MARGIN, BACK_WALL_Z - CORNER_MARGIN],
 };
 
-// Fills one wall with the next candidates. Returns the paintings placed.
+// Fills one wall with the next candidates that fit. A painting too wide for the space left is skipped and
+// stays in the queue for the next wall. Then the leftover space is shared out between the gaps, so each row
+// runs evenly from one corner to the other with no empty stretch at the end.
 function fillWall(wall: Wall, queue: SceneWork[]): PlacedWork[] {
-  const placed: PlacedWork[] = [];
   const [start, end] = wallSpans[wall];
-  let edge = start;
-  while (queue.length > 0) {
-    const width = PAINTING_HEIGHT * queue[0].aspectRatio;
-    if (edge + width > end) break;
-    placed.push({ sceneWork: queue.shift()!, along: edge + width / 2, wall });
-    edge += width + GAP;
+  const chosen: SceneWork[] = [];
+  let usedWidth = 0;
+  for (let index = 0; index < queue.length; ) {
+    const width = PAINTING_HEIGHT * queue[index].aspectRatio;
+    const gapBefore = chosen.length > 0 ? GAP : 0;
+    if (usedWidth + gapBefore + width <= end - start) {
+      chosen.push(queue.splice(index, 1)[0]);
+      usedWidth += gapBefore + width;
+    } else {
+      index += 1;
+    }
   }
-  return placed;
+  const leftover = end - start - usedWidth;
+  const gap = chosen.length > 1 ? GAP + leftover / (chosen.length - 1) : 0;
+  let edge = chosen.length > 1 ? start : start + leftover / 2;
+  return chosen.map((sceneWork) => {
+    const width = PAINTING_HEIGHT * sceneWork.aspectRatio;
+    const placed = { sceneWork, along: edge + width / 2, wall };
+    edge += width + gap;
+    return placed;
+  });
 }
 
 const queue = [...candidates];
