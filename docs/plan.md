@@ -48,6 +48,14 @@ Templates and reference sites are reference only. Nothing is copied in.
 - Passes every local check and every CI job (Playwright, axe, Lighthouse).
 - Reviewed by Sky on laptop and phone. Only after his OK does it move into the home page, in its own PR.
 
+## Rule: contrast of anything on top of something else
+
+The token contrast check only tests token pairs against the page background. It cannot see what is behind a button,
+caption or hint that sits on top of the 3D scene, an image or video. So:
+
+- Anything placed on top of the scene, an image or video gets its own solid or near-solid backing, so its contrast never depends on what is behind it.
+- After any change to the scene's light, walls or colors, check every overlay against the darkest and the brightest part of the scene behind it (4.5:1 for text, 3:1 for controls and outlines), and look at it in the browser before reporting the change as done.
+
 ## Phase 3: Studio wall (opening scene and gallery)
 - [x] Brief and direction written
 - [x] Spike: floating diorama at /spike, lowest 60 fps on laptop and iPhone. Direction later changed.
@@ -59,6 +67,7 @@ Templates and reference sites are reference only. Nothing is copied in.
 - [x] Wall drifts slowly along the paintings when idle (starts after 4 s, pauses on input, turns at the ends)
 - [x] Luke's room: his photograph as a large print (public/scene/luke-print.webp), a partition into the gallery, the wire and paintings only in the gallery, the slow walk only after the first arrow. Tried and dropped before: leaning out of a canvas, charcoal legs, stepping out of a canvas, a chest-up puppet, his self-portrait "Me" taped to the wall.
 - [ ] Step 4: moved to Phase 4 (archive and detail view)
+- [ ] First-person walk (desktop and tablet), prototype at /prototype/walk: a door between Luke's room and the gallery, WASD to walk and drag to look on desktop (half a circle, never behind you), tap the floor or a painting on tablets, arrows on every device, the slow walk in the gallery. Phones keep the wall with arrows. Luke's room: pale grained walls and ceiling, concrete floor, his black-and-white picture projected on the wall (sharp edges, blacks lifted to the wall's grey, the wall's grain showing through), no poster of Luke before the walk loads; the gallery: rug wall to wall, 37 paintings at their own widths on both long walls plus the far end wall (17 main, 3 end, 17 back; the tour goes down the main wall, across the end and back), walk freely with smooth speed-up and slow-down, Shift to run, turn with the left and right keys (or Q and E), no mouse needed (tablets drag to turn), all the way around; the door opens as you walk up from either side and guides you through; the slow walk starts after 8 s idle, the same plaster on every wall, a sliding door.
 - [ ] Step 5: all works on the wall, not only 12. Revisit after the archive: the wall may stay a selection, with the archive showing everything
 
 ## Cleanup
@@ -113,3 +122,5 @@ See docs/content-flags.md. Answered: titles, sizes and prices come from his old 
 - 2026-12-25: Wall paintings open the detail view. Camera lean and Luke's turn toward the pointer made calmer.
 - 2026-12-25: Wall drift added. Luke at the start: all variants dropped, to revisit; prototypes removed. Archive work count removed.
 - 2026-12-25: Opening room: Luke's print alone, partition into the gallery. The draggable cutout of Luke was removed.
+- 2026-12-25: First-person walk prototype at /prototype/walk.
+- 2026-12-25: Rule added: check the contrast of everything that sits on top of the scene, images or video (the walk arrows had vanished on the darker room).
