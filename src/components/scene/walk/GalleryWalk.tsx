@@ -41,6 +41,12 @@ function usePrefersReducedMotion() {
   );
 }
 
+// Tells the walk that one painting has loaded and is on the wall.
+function PaintingReadySignal({ slug, onReady }: { slug: string; onReady: (slug: string) => void }) {
+  useEffect(() => onReady(slug), [slug, onReady]);
+  return null;
+}
+
 function ReadySignal({ onReady }: { onReady?: () => void }) {
   useEffect(() => {
     const frame = requestAnimationFrame(() => onReady?.());
@@ -71,12 +77,26 @@ export function GalleryWalk({ input, onReady, onOpenWork, isWorkOpen }: GalleryW
   const position = useRef<Point>(START_POSITION);
   const lastInputTime = useRef(0);
   const [currentStop, setCurrentStop] = useState(0);
-  const [isDoorOpen, setIsDoorOpen] = useState(false);
-  const openDoor = useCallback(() => setIsDoorOpen(true), []);
+  // The gallery's paintings start loading only once Luke's room is on screen, in the background,
+  // so they never slow down the first view.
+  const [isLukesRoomShown, setIsLukesRoomShown] = useState(false);
+  const showLukesRoom = useCallback(() => setIsLukesRoomShown(true), []);
+  const [readyPaintings, setReadyPaintings] = useState<ReadonlySet<string>>(new Set());
+  const markPaintingReady = useCallback(
+    (slug: string) => setReadyPaintings((ready) => (ready.has(slug) ? ready : new Set(ready).add(slug))),
+    [],
+  );
+  const arePaintingsReady = readyPaintings.size === walkPaintings.length;
+  // The door is the gate: asked to open, it waits until every painting is on the wall,
+  // so you never walk into a half-hung gallery.
+  const [isDoorRequested, setIsDoorRequested] = useState(false);
+  const openDoor = useCallback(() => setIsDoorRequested(true), []);
+  const isDoorOpen = isDoorRequested && arePaintingsReady;
+  const shouldLoadPaintings = isLukesRoomShown || isDoorRequested || currentStop > 0;
 
   const walkTo = useCallback((target: Point, yaw: number | null) => {
     const from = position.current;
-    if (isInLukesRoom(from[0]) !== isInLukesRoom(target[0])) setIsDoorOpen(true);
+    if (isInLukesRoom(from[0]) !== isInLukesRoom(target[0])) setIsDoorRequested(true);
     route.current = {
       points: routeBetween(from, target),
       speed: AUTO_WALK_SPEED,
@@ -157,18 +177,25 @@ export function GalleryWalk({ input, onReady, onOpenWork, isWorkOpen }: GalleryW
             <planeGeometry args={[roomWidth, roomDepth]} />
             <meshBasicMaterial transparent opacity={0} depthWrite={false} />
           </mesh>
-          {walkPaintings.map(({ sceneWork, along, wall }, index) => (
-            <HangingPainting
-              key={sceneWork.work.slug}
-              sceneWork={sceneWork}
-              x={along}
-              wall={wall}
-              swayOffset={index * 1.3}
-              isMotionAllowed={isMotionAllowed}
-              onSelect={() => handlePaintingSelect(index)}
-            />
-          ))}
-          <LukeScreen />
+          {/* Each picture loads on its own, so the room shows at once and nothing waits for all 37 paintings. */}
+          {shouldLoadPaintings &&
+            walkPaintings.map(({ sceneWork, along, wall }, index) => (
+              <Suspense key={sceneWork.work.slug} fallback={null}>
+                <HangingPainting
+                  sceneWork={sceneWork}
+                  x={along}
+                  wall={wall}
+                  swayOffset={index * 1.3}
+                  isMotionAllowed={isMotionAllowed}
+                  onSelect={() => handlePaintingSelect(index)}
+                />
+                <PaintingReadySignal slug={sceneWork.work.slug} onReady={markPaintingReady} />
+              </Suspense>
+            ))}
+          <Suspense fallback={null}>
+            <LukeScreen />
+            <ReadySignal onReady={showLukesRoom} />
+          </Suspense>
           <ReadySignal onReady={onReady} />
         </Suspense>
       </Canvas>
