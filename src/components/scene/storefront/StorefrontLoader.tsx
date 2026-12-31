@@ -2,13 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
-import { WorkBrowser } from "@/components/organisms/WorkDetail/WorkBrowser";
-import { WorkModal } from "@/components/organisms/WorkDetail/WorkModal";
-import { findWork } from "@/content/archive";
-import type { Work } from "@/content/works";
 import { SceneErrorBoundary } from "./SceneErrorBoundary";
-import { StorefrontFallback } from "./StorefrontFallback";
-import { STOREFRONT_WORKS } from "./storefrontLayout";
 import { StorefrontStill } from "./StorefrontStill";
 import { isWebglSupported } from "./webglSupport";
 
@@ -17,6 +11,17 @@ const StorefrontWalk = dynamic(() => import("./StorefrontWalk").then((module) =>
   ssr: false,
   loading: () => null,
 });
+
+// The grid (no WebGL) and the detail view are loaded only when needed. Both bring in the works data, which would
+// otherwise be the largest part of the home page's first download and slow the first paint on phones.
+const StorefrontFallback = dynamic(() => import("./StorefrontFallback").then((module) => module.StorefrontFallback), {
+  ssr: false,
+  loading: () => null,
+});
+const StorefrontWorkDetail = dynamic(
+  () => import("./StorefrontWorkDetail").then((module) => module.StorefrontWorkDetail),
+  { ssr: false, loading: () => null },
+);
 
 // Desktops walk with the keys; phones and tablets tap the floor and use the arrows.
 const TOUCH_QUERY = "(pointer: coarse)";
@@ -56,14 +61,6 @@ function useStartWhenIdle() {
   }, [isStarted]);
   return isStarted;
 }
-const HEADING_ID = "storefront-work-title";
-
-// The works the detail view moves through: the paintings on show, plus the opened work if it is not one of them.
-function worksWith(slug: string, onShow: Work[]) {
-  const opened = findWork(slug);
-  if (!opened || onShow.some((work) => work.slug === slug)) return onShow;
-  return [opened, ...onShow];
-}
 
 // The home page: the still at once, then the 3D storefront where WebGL works.
 // Without WebGL, or if the scene fails, the paintings show as a plain grid.
@@ -80,16 +77,7 @@ export function StorefrontLoader() {
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const closeWork = useCallback(() => setOpenSlug(null), []);
 
-  const detail = openSlug && (
-    <WorkModal headingId={HEADING_ID} onClose={closeWork}>
-      <WorkBrowser
-        initialSlug={openSlug}
-        headingId={HEADING_ID}
-        works={worksWith(openSlug, STOREFRONT_WORKS)}
-        syncAddress={false}
-      />
-    </WorkModal>
-  );
+  const detail = openSlug && <StorefrontWorkDetail slug={openSlug} onClose={closeWork} />;
   const fallback = <StorefrontFallback onOpenWork={setOpenSlug} />;
 
   if (hasWebgl === false) {
