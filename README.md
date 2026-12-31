@@ -1,11 +1,11 @@
 # Luke DePolo
 
 Showroom site for the painter Luke DePolo (Charleston, SC): oil paintings and charcoal drawings.
-The home page is a 3D studio wall. You start in a small room with Luke's photograph, then walk through into the gallery, where his paintings hang from a wire under small picture lights.
+The home page opens on Luke's storefront at night, a street in 3D. You walk in through the open door, first person, into the gallery with his paintings.
 
 ## Stack
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript (strict), CSS Modules. No Tailwind.
-- three.js and @react-three/fiber (pinned) for the studio wall. No drei.
+- three.js and @react-three/fiber (pinned) for the storefront. No drei.
 - Design tokens in OKLCH, generated to CSS and TypeScript.
 - Fonts: Tanker (titles) and Switzer (body), from Fontshare, self-hosted with next/font.
 - Hosted on Vercel. CI on GitHub Actions.
@@ -27,28 +27,29 @@ The home page is a 3D studio wall. You start in a small room with Luke's photogr
 ## Pages
 | Route | What it is |
 |---|---|
-| `/` | The studio wall. Shows a poster first, then the 3D scene. Without WebGL, a grid of the paintings. Selecting a painting opens its details |
+| `/` | The storefront. Shows the still first, then the 3D street and gallery. Without WebGL, a grid of the paintings. Selecting a painting opens its details |
 | `/works` | The archive: all works, filters, and a detail view over the grid |
 | `/works/[slug]` | One work, as a full page |
 
 Add `?fps` to the address to see the frame rate meter.
 
-## How the studio wall works
-- **Poster:** a still of Luke's print on the wall, in the server HTML, so something shows at once. It fades out when the 3D scene has drawn.
-- **Scene:** loads only if the browser can create a WebGL context. If it fails, an error boundary shows the grid instead of an error page.
-- **Light:** the pools of light are painted into the wall texture, not real lights, so the scene stays fast on phones.
-- **Movement:** scroll, swipe, arrow keys or the buttons move from stop to stop. In the gallery, when idle, the camera drifts slowly along the paintings.
-- **Reduced motion:** no sway and no glide. The camera jumps from stop to stop.
+## How the storefront works
+- **Still:** a render of the storefront from Blender, in the server HTML, so something shows at once. The 3D street fades in behind it from the same camera and lens.
+- **Scene:** one glTF file exported from Blender (`public/scene/storefront/`), with the Cycles lighting baked into four textures, so it looks like the render and stays light. It loads only if the browser can create a WebGL context. If it fails, an error boundary shows the grid instead of an error page.
+- **Paintings:** load after the street is on screen. The doorway opens once all of them are on the walls; a chevron on the sidewalk points to the door.
+- **Movement:** arrow keys or W A S D walk, left and right turn, Shift runs, click a painting to open it. Touch: tap the floor to walk, drag to look. The on-screen arrows step from painting to painting. When idle, the camera drifts slowly along the paintings.
+- **Reduced motion:** no fades or easing; the camera jumps from stop to stop.
+- **Source:** `luke-images/storefront/storefront.blend` (not committed). Edit there, bake, export.
 
 ## Folders
 - `src/app`: routes, global CSS and fonts
 - `src/components`: atomic design (atoms, molecules, organisms, templates). `organisms/Archive` and `organisms/WorkDetail` hold the archive and the detail view
-- `src/components/scene`: all three.js code. `studio/` holds the wall
+- `src/components/scene`: all three.js code. `storefront/` holds the home page scene
 - `src/content`: `works.json` (100 works) and `site.json`, with types
 - `src/styles`: generated tokens. Do not edit by hand
 - `tokens/`, `scripts/`: the token source, and the token and content generators and checks
 - `tests/`: Playwright and axe tests (CI only)
-- `public/works/`: web copies of the works. `public/scene/`: the textures for the studio wall
+- `public/works/`: web copies of the works. `public/scene/`: the storefront model, its textures and the painting textures
 - `docs/`: the plan, brief, direction and content questions for Luke
 - `luke-images/`, `tools/`: reference images and the scrape scripts. Never committed
 

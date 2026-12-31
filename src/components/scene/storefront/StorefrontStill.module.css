@@ -1,14 +1,19 @@
-/* The opening still covers the screen until the 3D street behind it is drawn from the same camera. */
+/* Covers the screen, cropped like the 3D camera crops the street, until the street is drawn. */
 .still {
   position: fixed;
+  z-index: 1;
   inset: 0;
-  background: var(--color-background) url("/scene/storefront/opening.webp") center / cover no-repeat;
+  background: var(--color-background);
   pointer-events: none;
   transition: opacity var(--duration-slow) var(--easing-standard);
 }
 
 .still[data-hidden="true"] {
   opacity: 0;
+}
+
+.image {
+  object-fit: cover;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,18 +1,18 @@
 import Image from "next/image";
-import { sceneWorks } from "../sceneWorks";
-import styles from "./StudioWallFallback.module.css";
+import { storefrontPaintings } from "./storefrontLayout";
+import styles from "./StorefrontFallback.module.css";
 
-type StudioWallFallbackProps = { onOpenWork: (slug: string) => void };
+type StorefrontFallbackProps = { onOpenWork: (slug: string) => void };
 
-// Shown when the 3D studio cannot run: the same paintings, as a plain grid. Each opens its details.
-export function StudioWallFallback({ onOpenWork }: StudioWallFallbackProps) {
+// Shown when the 3D storefront cannot run: the same paintings, as a plain grid. Each opens its details.
+export function StorefrontFallback({ onOpenWork }: StorefrontFallbackProps) {
   return (
-    <section className={styles.fallback} aria-labelledby="works-on-the-wall">
-      <h2 id="works-on-the-wall" className={styles.heading}>
+    <section className={styles.fallback} aria-labelledby="works-in-the-gallery">
+      <h2 id="works-in-the-gallery" className={styles.heading}>
         Paintings
       </h2>
       <ul className={styles.grid}>
-        {sceneWorks.map(({ work }) => (
+        {storefrontPaintings.map(({ sceneWork: { work } }) => (
           <li key={work.slug} className={styles.item}>
             <button type="button" className={styles.select} onClick={() => onOpenWork(work.slug)}>
               <Image

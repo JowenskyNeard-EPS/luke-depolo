@@ -17,9 +17,8 @@ import {
   type Point,
 } from "./storefrontLayout";
 
-// A copy of the walk prototype's rig (walk/FirstPersonRig.tsx), changed for the storefront: real walls instead of
-// one partition, a doorway in the shop front, and an opening shot that matches the still. When one of the two
-// prototypes is chosen, the other is deleted (docs/plan.md).
+// First-person camera for the storefront (it began as a copy of the walk prototype's rig, now deleted):
+// real walls, a doorway in the shop front, and an opening shot that matches the still.
 const WALK_SPEED = 1.6; // metres per second with the keys
 const RUN_SPEED = 3.2; // with Shift held
 const ACCELERATION = 8;

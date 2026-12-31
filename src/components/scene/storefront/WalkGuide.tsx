@@ -2,14 +2,20 @@
 
 import { useEffect } from "react";
 import styles from "./WalkGuide.module.css";
-import type { WalkInput } from "./GalleryWalk";
+import type { WalkInput } from "./StorefrontWalk";
 
 type Row = { keys: string[][]; text: string };
 
 // One row per control. Each inner list is one choice of keys, shown as keycaps; choices are joined by "or".
 const rowsByInput: Record<WalkInput, Row[]> = {
   keys: [
-    { keys: [["↑", "↓"], ["W", "S"]], text: "Walk forward and back" },
+    {
+      keys: [
+        ["↑", "↓"],
+        ["W", "S"],
+      ],
+      text: "Walk forward and back",
+    },
     { keys: [["←", "→"]], text: "Turn left and right" },
     { keys: [["A", "D"]], text: "Step sideways" },
     { keys: [["Shift"]], text: "Run" },

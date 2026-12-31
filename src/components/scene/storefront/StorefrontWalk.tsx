@@ -3,10 +3,9 @@
 import { Canvas, type ThreeEvent } from "@react-three/fiber";
 import { Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { tokens } from "@/styles/tokens";
-import wallStyles from "../studio/StudioWall.module.css";
-import walkStyles from "../walk/GalleryWalk.module.css";
-import type { WalkInput } from "../walk/GalleryWalk";
-import { WalkGuide } from "../walk/WalkGuide";
+import { FpsMeter } from "../FpsMeter";
+import controls from "./StorefrontControls.module.css";
+import { WalkGuide } from "./WalkGuide";
 import { DoorCue } from "./DoorCue";
 import {
   canStand,
@@ -22,11 +21,11 @@ import {
 import { StorefrontModel } from "./StorefrontModel";
 import { StorefrontPainting } from "./StorefrontPainting";
 import { AUTO_WALK_SPEED, StorefrontRig, type WalkRoute } from "./StorefrontRig";
-import styles from "./StorefrontWalk.module.css";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const WALKING_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
 const NEAR_ENOUGH_TO_OPEN = 1.5;
+export type WalkInput = "keys" | "tap";
 const START: Point = [STILL_CAMERA.position[0], STILL_CAMERA.position[2]];
 
 function usePrefersReducedMotion() {
@@ -61,8 +60,8 @@ type StorefrontWalkProps = {
   isWorkOpen: boolean;
 };
 
-// Prototype: the site opens on a street at night, on Luke's storefront. The still (rendered in Blender) shows at
-// once; the 3D street fades in behind it from the same camera, then you walk in through the open door.
+// The home page: the site opens on a street at night, on Luke's storefront. The still (StorefrontStill, rendered in
+// Blender) shows at once; the 3D street fades in behind it from the same camera, then you walk in through the open door.
 export function StorefrontWalk({ input, onReady, onOpenWork, isWorkOpen }: StorefrontWalkProps) {
   const isMotionAllowed = !usePrefersReducedMotion();
   const route = useRef<WalkRoute>({ points: [], speed: AUTO_WALK_SPEED, yaw: null });
@@ -125,13 +124,14 @@ export function StorefrontWalk({ input, onReady, onOpenWork, isWorkOpen }: Store
     if (canStand(target[0], target[1], true)) walkTo(target, null);
   }
 
+  const [isFpsMeterShown] = useState(() => new URLSearchParams(window.location.search).has("fps"));
   const currentWork = currentStop > 0 ? storefrontPaintings[currentStop - 1].sceneWork.work : null;
   const isOnStreet = currentStop === 0; // stop 0 is only ever the street
 
   return (
-    <div className={wallStyles.stage}>
+    <div className={controls.stage}>
       <Canvas
-        className={input === "tap" ? walkStyles.canvas : walkStyles.canvasKeys}
+        className={input === "tap" ? controls.canvas : controls.canvasKeys}
         camera={{ fov: 31, near: 0.05, far: 80, position: [START[0], EYE_HEIGHT, START[1]] }}
         dpr={[1, 1.5]}
       >
@@ -166,21 +166,19 @@ export function StorefrontWalk({ input, onReady, onOpenWork, isWorkOpen }: Store
         </Suspense>
       </Canvas>
 
-      {/* The still from Blender, shown at once and faded out once the 3D street is drawn behind it. */}
-      <div className={styles.still} data-hidden={isStreetShown} aria-hidden="true" />
-
+      {isFpsMeterShown && <FpsMeter />}
       <WalkGuide input={input} isOpen={isGuideOpen} onClose={closeGuide} onOpen={openGuide} />
 
-      <nav className={`${wallStyles.controls} ${walkStyles.controls}`} aria-label="Walk through the gallery">
+      <nav className={controls.controls} aria-label="Walk through the gallery">
         <button type="button" onClick={() => goToStop(currentStop - 1)} disabled={currentStop === 0}>
           ← <span className="visually-hidden">Previous</span>
         </button>
-        <p className={wallStyles.caption} aria-live="polite">
-          <span className={wallStyles.counter}>
+        <p className={controls.caption} aria-live="polite">
+          <span className={controls.counter}>
             {String(currentStop).padStart(2, "0")} / {String(LAST_STOP).padStart(2, "0")}
           </span>
           {currentWork ? (
-            <button type="button" className={wallStyles.titleButton} onClick={() => onOpenWork(currentWork.slug)}>
+            <button type="button" className={controls.titleButton} onClick={() => onOpenWork(currentWork.slug)}>
               {currentWork.title}
               <span className="visually-hidden">, show details</span>
             </button>

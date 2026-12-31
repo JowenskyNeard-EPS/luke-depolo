@@ -56,11 +56,12 @@ The page will open on a street at night: an old storefront with whitewashed boar
 - [x] Blender model: facade from the flat front view, aluminium shop window and open door, cast-iron column, front room, opening into a long back room, track lights, wet sidewalk, Luke's real paintings (the site's 768 px frames) on the walls. File: luke-images/storefront/storefront.blend (not committed). Render v5: Cycles, then grain, glow and vignette.
 - [ ] Sky reviews the still; more passes as needed.
 - [x] Walk-in prototype at /prototype/storefront (branch feat/storefront-walk): the Blender scene exported as one glTF file (public/scene/storefront/storefront.glb, about 160 KB) with its Cycles light baked into four textures (about 320 KB as WebP). The still (opening.webp) covers the load; the 3D street fades in behind it from the same camera and lens, then eases to a walking view on the first step. Keys, Shift, taps and the arrows as in the walk; a chevron on the sidewalk points to the open door once all 22 paintings are on the wall, and the doorway stays closed until then. Phones get the storefront too, with taps and arrows. The rig is a copy of the walk's (one is deleted when Sky decides). The caption under the arrows now has its own dark backing too (it vanished over the pale gallery walls).
-- [ ] Sky reviews it on localhost (and on his phone).
+- [x] Sky chose the storefront (Dec 31). It is now the home page at /. Deleted: the walk prototype (/prototype/walk and its code) and the studio wall (wire, camera drift, Luke's print room, rug, chalk marks), with the images only they used. Kept: the archive, the detail view, the grid fallback and the guide card. The chalk marks are in git history (public/scene/studio/mark-*.webp) if the interior needs them.
+- [ ] Interior pass: the gallery feels bleak inside; make it more stylish. Sky's idea: lots of chalk drawings on the gallery walls, like graffiti, tying the inside to the tag outside (Luke's own charcoal drawings, chalk-inverted, as before).
 
 ## To do when the walk is decided
 
-- [ ] Once Sky decides on the walk (move it to the home page or drop it), delete the prototype: src/app/prototype/walk, and any walk code or assets the home page does not use.
+- [x] Decided on Dec 31: the storefront won; the walk prototype and the studio wall are deleted.
 
 ## Rule: contrast of anything on top of something else
 
@@ -140,3 +141,4 @@ See docs/content-flags.md. Answered: titles, sizes and prices come from his old 
 - 2026-12-25: Rule added: check the contrast of everything that sits on top of the scene, images or video (the walk arrows had vanished on the darker room).
 - 2026-12-31: Storefront opening started: references and a first Blender model (render v5) in luke-images/storefront.
 - 2026-12-31: Storefront walk-in prototype at /prototype/storefront: baked glTF scene, still-to-3D fade, walk in through the door.
+- 2026-12-31: The storefront is the home page. The walk prototype and the studio wall are deleted. Next: the interior pass (chalk graffiti on the walls).
