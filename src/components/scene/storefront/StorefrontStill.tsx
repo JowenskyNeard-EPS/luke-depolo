@@ -10,7 +10,7 @@ export function StorefrontStill({ isHidden }: StorefrontStillProps) {
     <div className={styles.still} data-hidden={isHidden} aria-hidden="true">
       <Image
         className={styles.image}
-        src="/scene/storefront/opening.webp"
+        src="/scene/storefront/opening-2.webp"
         fill
         alt=""
         loading="eager"

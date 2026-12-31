@@ -19,10 +19,10 @@ import {
 
 // First-person camera for the storefront (it began as a copy of the walk prototype's rig, now deleted):
 // real walls, a doorway in the shop front, and an opening shot that matches the still.
-const WALK_SPEED = 1.6; // metres per second with the keys
-const RUN_SPEED = 3.2; // with Shift held
+const WALK_SPEED = 2.4; // metres per second with the keys
+const RUN_SPEED = 4.8; // with Shift held
 const ACCELERATION = 8;
-export const AUTO_WALK_SPEED = 1.5; // arrows and taps
+export const AUTO_WALK_SPEED = 2.4; // arrows and taps
 const DRIFT_SPEED = 0.5;
 const DRIFT_IDLE_MS = 8000;
 const DRIFT_DWELL_MS = 3500;
