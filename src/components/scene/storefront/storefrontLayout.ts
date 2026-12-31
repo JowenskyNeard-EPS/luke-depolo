@@ -1,3 +1,4 @@
+import { MathUtils } from "three";
 import { works, type Work } from "@/content/works";
 import { toSceneWork, type SceneWork } from "../sceneWorks";
 
@@ -16,7 +17,7 @@ const BODY = 0.3; // how close you can get to a wall
 // and the room behind it.
 // The door leaf, swung out onto the sidewalk, and the cast-iron column are in the way.
 type Area = { minX: number; maxX: number; minZ: number; maxZ: number };
-const STREET: Area = { minX: -6.2, maxX: 6.2, minZ: 0.75, maxZ: 13 };
+const STREET: Area = { minX: -6.2, maxX: 6.2, minZ: 0.75, maxZ: STILL_CAMERA.position[2] };
 const DOORWAY: Area = { minX: -3.85, maxX: -3.05, minZ: -0.7, maxZ: 1.0 };
 const FRONT_ROOM: Area = { minX: -4.9 + BODY, maxX: 5.2 - BODY, minZ: -6.7 + BODY, maxZ: -0.4 };
 // The hole is rough, so its walkable part is kept inside the narrowest point of its broken edge.
@@ -38,9 +39,18 @@ export function isInsideGallery(z: number) {
 // Can you stand here? While the gallery is not ready, the doorway stays closed to you.
 export function canStand(x: number, z: number, isEntryOpen: boolean) {
   if (isInside(DOOR_LEAF, x, z)) return false;
+  if (Math.abs(x - STILL_CAMERA.position[0]) > streetHalfWidth(z)) return false;
   if (Math.hypot(x - COLUMN.x, z - COLUMN.z) < COLUMN.radius) return false;
   if (!isEntryOpen && z < FACADE_Z + 0.3) return false;
   return WALKABLE.some((area) => isInside(area, x, z));
+}
+
+// The street is only the shop front and its sidewalk: past them there is nothing built. So the farther you stand
+// from the shop, the closer to its middle you must stay, to keep the empty night out of the sides of the view.
+const NEAR_STREET_Z = 3.5;
+function streetHalfWidth(z: number) {
+  const distance = MathUtils.clamp((z - NEAR_STREET_Z) / (STILL_CAMERA.position[2] - NEAR_STREET_Z), 0, 1);
+  return MathUtils.lerp(6.2, 0.3, distance);
 }
 
 // A step, or as much of it as you can take: sliding along walls instead of stopping dead.
@@ -97,7 +107,7 @@ export const PAINTING_HEIGHT = 1.25;
 
 // Stops: 0 is the street in front of the shop, then each painting in the tour order above.
 const STAND_DISTANCE = 2.2;
-const STREET_STOP: Point = [STILL_CAMERA.position[0], 9.5];
+const STREET_STOP: Point = [STILL_CAMERA.position[0], STILL_CAMERA.position[2]];
 export const LAST_STOP = storefrontPaintings.length;
 
 export function standPoint(stop: number): Point {

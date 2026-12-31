@@ -7,6 +7,7 @@ import {
   DOOR_CENTER_X,
   EYE_HEIGHT,
   facingYaw,
+  isInsideGallery,
   isNearDoorway,
   LAST_STOP,
   nearestStop,
@@ -31,8 +32,12 @@ const MAX_PITCH = 0.35;
 const TURN_EASING = 3;
 const TURN_SPEED = 1.6;
 const DOOR_PULL = 3;
-const WALK_FOV = 58; // vertical degrees once you start to walk; the opening shot is narrower, like the still
-const INTRO_SECONDS = 1.6;
+const WALK_FOV = 58; // vertical degrees inside the gallery; out on the street the lens is the still's
+// The still's narrow lens makes walking on the street look slow, so the street is crossed faster.
+const STREET_SPEED_FACTOR = 2;
+const LENS_EASING = 3.5; // how fast the lens widens as you step inside, and narrows as you step out
+// On the street you can look up and down only this far, so the empty night sky stays out of view.
+const STREET_MAX_PITCH = 0.12;
 const MOVE_KEYS = new Set([
   "KeyW",
   "KeyA",
@@ -92,8 +97,8 @@ export function StorefrontRig({
   const reportedStopRef = useRef(-1);
   const driftRef = useRef({ direction: 1, restUntil: 0 });
   const velocityRef = useRef<Point>([0, 0]);
-  // 0: the camera matches the still exactly; 1: the walking view. It eases over once you move.
-  const introRef = useRef({ progress: 0, isRunning: false });
+  // 0: the still's lens (the street); 1: the walking lens (the gallery). It eases between them at the doorway.
+  const lensRef = useRef(0);
 
   useEffect(() => {
     if (!isDragToLookOn) return;
@@ -111,7 +116,6 @@ export function StorefrontRig({
       );
       lastPointer = { x: event.clientX, y: event.clientY };
       lastInputTimeRef.current = performance.now();
-      introRef.current.isRunning = true;
     }
     function handleUp() {
       lastPointer = null;
@@ -133,7 +137,6 @@ export function StorefrontRig({
       pressedKeysRef.current.add(event.code);
       routeRef.current.points = [];
       lastInputTimeRef.current = performance.now();
-      introRef.current.isRunning = true;
     }
     function handleUp(event: KeyboardEvent) {
       pressedKeysRef.current.delete(event.code);
@@ -157,14 +160,15 @@ export function StorefrontRig({
     let z = camera.position.z;
     const keys = pressedKeysRef.current;
     const walk = routeRef.current;
-    if (walk.points.length > 0) introRef.current.isRunning = true;
 
-    // The opening shot: same lens and lens shift as the still, then easing to the walking view.
-    const intro = introRef.current;
-    if (intro.isRunning && intro.progress < 1) {
-      intro.progress = isMotionAllowed ? Math.min(1, intro.progress + seconds / INTRO_SECONDS) : 1;
-    }
-    const blend = MathUtils.smoothstep(intro.progress, 0, 1);
+    // On the street the lens and lens shift are the still's, so the shop front and the sidewalk fill the screen and
+    // walking toward them looks natural. Stepping inside eases to the wider walking lens, and back out again.
+    const lensTarget = isInsideGallery(z) ? 1 : 0;
+    lensRef.current = isMotionAllowed
+      ? MathUtils.lerp(lensRef.current, lensTarget, 1 - Math.exp(-LENS_EASING * seconds))
+      : lensTarget;
+    if (Math.abs(lensRef.current - lensTarget) < 0.001) lensRef.current = lensTarget;
+    const blend = MathUtils.smoothstep(lensRef.current, 0, 1);
     const { width, height } = state.size;
     const fov = MathUtils.lerp(stillFov(width / height), WALK_FOV, blend);
     const shift = stillShiftPixels(width, height) * (1 - blend);
@@ -186,7 +190,8 @@ export function StorefrontRig({
       const length = Math.hypot(forward, sideways) || 1;
       const sinYaw = Math.sin(yawRef.current);
       const cosYaw = Math.cos(yawRef.current);
-      const speed = keys.has("ShiftLeft") || keys.has("ShiftRight") ? RUN_SPEED : WALK_SPEED;
+      const streetFactor = isInsideGallery(z) ? 1 : STREET_SPEED_FACTOR;
+      const speed = (keys.has("ShiftLeft") || keys.has("ShiftRight") ? RUN_SPEED : WALK_SPEED) * streetFactor;
       let wantedX = ((-sinYaw * forward + cosYaw * sideways) / length) * speed;
       const wantedZ = ((-cosYaw * forward - sinYaw * sideways) / length) * speed;
       // Walking at the doorway (toward or away from the shop): slide to its middle.
@@ -211,7 +216,8 @@ export function StorefrontRig({
       velocityRef.current = [0, 0];
       const [targetX, targetZ] = walk.points[0];
       const distance = Math.hypot(targetX - x, targetZ - z);
-      const stepLength = isMotionAllowed ? walk.speed * seconds : distance;
+      const streetFactor = isInsideGallery(z) ? 1 : STREET_SPEED_FACTOR;
+      const stepLength = isMotionAllowed ? walk.speed * streetFactor * seconds : distance;
       if (distance <= stepLength) {
         [x, z] = [targetX, targetZ];
         walk.points.shift();
@@ -243,6 +249,10 @@ export function StorefrontRig({
         const distance = Math.hypot(target[0] - x, target[1] - z);
         driftRef.current.restUntil = now + DRIFT_DWELL_MS + (distance / DRIFT_SPEED) * 1000;
       }
+    }
+
+    if (!isInsideGallery(z)) {
+      pitchRef.current = MathUtils.clamp(pitchRef.current, -STREET_MAX_PITCH, STREET_MAX_PITCH);
     }
 
     camera.position.set(x, EYE_HEIGHT, z);
