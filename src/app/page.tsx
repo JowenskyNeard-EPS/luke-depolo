@@ -7,7 +7,8 @@ export default function HomePage() {
     <main>
       <h1 className={styles.artistName}>Luke DePolo</h1>
       <nav aria-label="Site">
-        <Link href="/works" className={styles.archiveLink}>
+        {/* No prefetch: loading the works page while the storefront loads slowed the home page on phones. */}
+        <Link href="/works" prefetch={false} className={styles.archiveLink}>
           Archive
         </Link>
       </nav>

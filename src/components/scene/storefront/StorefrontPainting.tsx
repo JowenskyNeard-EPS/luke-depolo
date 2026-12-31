@@ -55,11 +55,6 @@ export function StorefrontPainting({
     const fade = isMotionAllowed
       ? MathUtils.smoothstep((performance.now() - fadeStartTime) / 1000 / FADE_SECONDS, 0, 1)
       : 1;
-    const isFading = fade < 1;
-    if (material.transparent !== isFading) {
-      material.transparent = isFading;
-      material.needsUpdate = true;
-    }
     material.opacity = fade;
     const camera = state.camera;
     const toPaintingX = x - camera.position.x;
