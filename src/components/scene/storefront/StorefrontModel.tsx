@@ -7,11 +7,12 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { tokens } from "@/styles/tokens";
 import { BakedTextureLoader } from "./BakedTextureLoader";
 
-const MODEL_URL = "/scene/storefront/storefront.glb";
+// The files carry a version in their names, so a new bake never shows up behind an old copy that a browser or a CDN still holds.
+const MODEL_URL = "/scene/storefront/storefront-2.glb";
 // Each baked part of the model has its own texture: the light from Blender (Cycles) is painted into it,
 // so the browser only shows it and the street looks like the still.
 const BAKED_PARTS = ["Facade", "Interior", "Ground", "Metal"] as const;
-const TEXTURE_URLS = BAKED_PARTS.map((part) => `/scene/storefront/${part.toLowerCase()}.webp`);
+const TEXTURE_URLS = BAKED_PARTS.map((part) => `/scene/storefront/${part.toLowerCase()}-2.webp`);
 
 // The shop front, the street and the two gallery rooms, exported from Blender with their light baked in.
 export function StorefrontModel() {

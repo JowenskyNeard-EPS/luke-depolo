@@ -12,15 +12,17 @@ export const STILL_CAMERA = { position: [0.15, 1.7, 12.5] as const, horizontalFo
 export const EYE_HEIGHT = 1.7;
 const BODY = 0.3; // how close you can get to a wall
 
-// Where you can stand: the street, the open doorway, the front room, the opening at its back and the long room.
+// Where you can stand: the street, the open doorway, the front room, the hole broken through its back wall
+// and the room behind it.
 // The door leaf, swung out onto the sidewalk, and the cast-iron column are in the way.
 type Area = { minX: number; maxX: number; minZ: number; maxZ: number };
 const STREET: Area = { minX: -6.2, maxX: 6.2, minZ: 0.75, maxZ: 13 };
 const DOORWAY: Area = { minX: -3.85, maxX: -3.05, minZ: -0.7, maxZ: 1.0 };
-const FRONT_ROOM: Area = { minX: -4.9 + BODY, maxX: 5.2 - BODY, minZ: -7.0 + BODY, maxZ: -0.4 };
-const BACK_OPENING: Area = { minX: 0.2 + BODY, maxX: 3.0 - BODY, minZ: -7.7, maxZ: -6.4 };
-const LONG_ROOM: Area = { minX: -0.4 + BODY, maxX: 3.6 - BODY, minZ: -21.1 + BODY, maxZ: -7.4 };
-const WALKABLE = [STREET, DOORWAY, FRONT_ROOM, BACK_OPENING, LONG_ROOM];
+const FRONT_ROOM: Area = { minX: -4.9 + BODY, maxX: 5.2 - BODY, minZ: -6.7 + BODY, maxZ: -0.4 };
+// The hole is rough, so its walkable part is kept inside the narrowest point of its broken edge.
+const BACK_OPENING: Area = { minX: 0.75, maxX: 2.45, minZ: -7.6, maxZ: -6.3 };
+const BACK_ROOM: Area = { minX: -1.8 + BODY, maxX: 5.2 - BODY, minZ: -12.5 + BODY, maxZ: -7.15 - BODY };
+const WALKABLE = [STREET, DOORWAY, FRONT_ROOM, BACK_OPENING, BACK_ROOM];
 const DOOR_LEAF: Area = { minX: -4.5, maxX: -3.9, minZ: 0, maxZ: 1.6 };
 const COLUMN = { x: -1.18, z: -0.55, radius: 0.2 + BODY };
 const FACADE_Z = 0.35;
@@ -62,26 +64,22 @@ const placements: Placement[] = [
   { slug: "polar-bear-skull", position: [-4.89, 1.75, -1.561], normal: [1, 0], width: 1.522 },
   { slug: "losing-sight", position: [-4.89, 1.75, -3.835], normal: [1, 0], width: 0.973 },
   { slug: "under-the-moon-i-feel-as-one", position: [-4.89, 1.75, -5.824], normal: [1, 0], width: 0.952 },
-  // back wall, left of the opening
-  { slug: "larger-than-death", position: [-4.186, 1.75, -6.99], normal: [0, 1], width: 0.629 },
-  { slug: "soul-snatcher", position: [-2.402, 1.75, -6.99], normal: [0, 1], width: 0.948 },
-  { slug: "stranded", position: [-0.616, 1.75, -6.99], normal: [0, 1], width: 0.633 },
-  // long room, left wall, going in
-  { slug: "a-night-sky", position: [-0.39, 1.65, -8.796], normal: [1, 0], width: 1.592 },
-  { slug: "handling-business", position: [-0.39, 1.65, -10.971], normal: [1, 0], width: 0.912 },
-  { slug: "lost-at-sea", position: [-0.39, 1.65, -12.85], normal: [1, 0], width: 1.002 },
-  { slug: "central-park-nyc", position: [-0.39, 1.65, -14.758], normal: [1, 0], width: 0.969 },
-  { slug: "end-of-sunset", position: [-0.39, 1.65, -17.016], normal: [1, 0], width: 1.7 },
-  { slug: "violet", position: [-0.39, 1.65, -19.644], normal: [1, 0], width: 1.711 },
-  // long room, right wall, coming back
-  { slug: "folly-days", position: [3.59, 1.65, -19.754], normal: [-1, 0], width: 1.491 },
-  { slug: "as-the-evening-begins", position: [3.59, 1.65, -17.245], normal: [-1, 0], width: 1.566 },
-  { slug: "sense-of-peace", position: [3.59, 1.65, -15.0], normal: [-1, 0], width: 0.962 },
-  { slug: "passing-by", position: [3.59, 1.65, -13.075], normal: [-1, 0], width: 0.924 },
-  { slug: "calm-winter", position: [3.59, 1.65, -10.759], normal: [-1, 0], width: 1.745 },
-  { slug: "portrait-of-rich", position: [3.59, 1.65, -8.453], normal: [-1, 0], width: 0.905 },
-  // back wall, right of the opening
-  { slug: "self-portrait-with-friend", position: [4.15, 1.75, -6.99], normal: [0, 1], width: 1.258 },
+  // back wall, left of the hole
+  { slug: "larger-than-death", position: [-4.186, 1.75, -6.69], normal: [0, 1], width: 0.629 },
+  { slug: "soul-snatcher", position: [-2.402, 1.75, -6.69], normal: [0, 1], width: 0.948 },
+  { slug: "stranded", position: [-0.616, 1.75, -6.69], normal: [0, 1], width: 0.633 },
+  // back room, left wall, going in
+  { slug: "a-night-sky", position: [-1.79, 1.7, -8.596], normal: [1, 0], width: 1.592 },
+  { slug: "handling-business", position: [-1.79, 1.7, -11.544], normal: [1, 0], width: 0.912 },
+  // back room, end wall, left to right
+  { slug: "lost-at-sea", position: [-0.699, 1.7, -12.49], normal: [0, 1], width: 1.002 },
+  { slug: "central-park-nyc", position: [1.351, 1.7, -12.49], normal: [0, 1], width: 0.969 },
+  { slug: "end-of-sunset", position: [3.75, 1.7, -12.49], normal: [0, 1], width: 1.7 },
+  // back room, right wall, coming back
+  { slug: "portrait-of-rich", position: [5.19, 1.7, -11.547], normal: [-1, 0], width: 0.905 },
+  { slug: "violet", position: [5.19, 1.7, -8.656], normal: [-1, 0], width: 1.711 },
+  // back wall, right of the hole
+  { slug: "self-portrait-with-friend", position: [4.15, 1.75, -6.69], normal: [0, 1], width: 1.258 },
   // front room, right wall, back toward the window
   { slug: "portrait-of-tony", position: [5.19, 1.75, -5.873], normal: [-1, 0], width: 0.854 },
   { slug: "mourning", position: [5.19, 1.75, -3.889], normal: [-1, 0], width: 0.977 },
@@ -127,21 +125,21 @@ export function nearestStop(x: number, z: number) {
   return nearest;
 }
 
-// A route that goes through the door and the back opening when it has to.
-type Zone = "street" | "front" | "long";
+// A route that goes through the door and the hole in the back wall when it has to.
+type Zone = "street" | "front" | "back";
 function zoneOf([, z]: Point): Zone {
   if (z >= FACADE_Z) return "street";
-  return z > -7 ? "front" : "long";
+  return z > -6.9 ? "front" : "back";
 }
-const ZONE_ORDER: Zone[] = ["street", "front", "long"];
+const ZONE_ORDER: Zone[] = ["street", "front", "back"];
 const PASSAGES: Record<string, Point[]> = {
   "street>front": [
     [DOOR_CENTER_X, 1.8],
     [DOOR_CENTER_X, -1.3],
   ],
-  "front>long": [
-    [1.6, -5.8],
-    [1.6, -8.3],
+  "front>back": [
+    [1.6, -5.6],
+    [1.6, -8.2],
   ],
 };
 export function routeBetween(from: Point, to: Point): Point[] {
