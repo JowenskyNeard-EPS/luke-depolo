@@ -1,0 +1,18 @@
+/* The opening still covers the screen until the 3D street behind it is drawn from the same camera. */
+.still {
+  position: fixed;
+  inset: 0;
+  background: var(--color-background) url("/scene/storefront/opening.webp") center / cover no-repeat;
+  pointer-events: none;
+  transition: opacity var(--duration-slow) var(--easing-standard);
+}
+
+.still[data-hidden="true"] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .still {
+    transition: none;
+  }
+}

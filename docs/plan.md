@@ -48,6 +48,16 @@ Templates and reference sites are reference only. Nothing is copied in.
 - Passes every local check and every CI job (Playwright, axe, Lighthouse).
 - Reviewed by Sky on laptop and phone. Only after his OK does it move into the home page, in its own PR.
 
+## Storefront opening (in progress)
+
+The page will open on a street at night: an old storefront with whitewashed boards, a DEPOLO tag, a black band and a glowing glass front with Luke's paintings half seen inside. A still render covers the load; then an arrow points to the door and you walk in, first person, into the gallery.
+
+- [x] References made with an image model from Sky's prompt (original building, original tag, no people), kept in luke-images/storefront (not committed). The real gallery photo they started from is reference only and never used.
+- [x] Blender model: facade from the flat front view, aluminium shop window and open door, cast-iron column, front room, opening into a long back room, track lights, wet sidewalk, Luke's real paintings (the site's 768 px frames) on the walls. File: luke-images/storefront/storefront.blend (not committed). Render v5: Cycles, then grain, glow and vignette.
+- [ ] Sky reviews the still; more passes as needed.
+- [x] Walk-in prototype at /prototype/storefront (branch feat/storefront-walk): the Blender scene exported as one glTF file (public/scene/storefront/storefront.glb, about 160 KB) with its Cycles light baked into four textures (about 320 KB as WebP). The still (opening.webp) covers the load; the 3D street fades in behind it from the same camera and lens, then eases to a walking view on the first step. Keys, Shift, taps and the arrows as in the walk; a chevron on the sidewalk points to the open door once all 22 paintings are on the wall, and the doorway stays closed until then. Phones get the storefront too, with taps and arrows. The rig is a copy of the walk's (one is deleted when Sky decides). The caption under the arrows now has its own dark backing too (it vanished over the pale gallery walls).
+- [ ] Sky reviews it on localhost (and on his phone).
+
 ## To do when the walk is decided
 
 - [ ] Once Sky decides on the walk (move it to the home page or drop it), delete the prototype: src/app/prototype/walk, and any walk code or assets the home page does not use.
@@ -128,3 +138,5 @@ See docs/content-flags.md. Answered: titles, sizes and prices come from his old 
 - 2026-12-25: Opening room: Luke's print alone, partition into the gallery. The draggable cutout of Luke was removed.
 - 2026-12-25: First-person walk prototype at /prototype/walk.
 - 2026-12-25: Rule added: check the contrast of everything that sits on top of the scene, images or video (the walk arrows had vanished on the darker room).
+- 2026-12-31: Storefront opening started: references and a first Blender model (render v5) in luke-images/storefront.
+- 2026-12-31: Storefront walk-in prototype at /prototype/storefront: baked glTF scene, still-to-3D fade, walk in through the door.
