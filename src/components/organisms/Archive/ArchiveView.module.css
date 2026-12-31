@@ -169,3 +169,44 @@
     transform: translateY(var(--drift));
   }
 }
+
+/* Phones and narrow tablets: the name and Pause / Wall share the first row, the filters get the second row to
+   themselves, on one line that scrolls sideways if it has to, so nothing folds onto a new line. */
+@media (max-width: 47.99rem) {
+  .header {
+    display: grid;
+    grid-template-areas:
+      "name end"
+      "filters filters";
+    grid-template-columns: 1fr auto;
+    row-gap: 0;
+    column-gap: var(--space-3);
+  }
+
+  .name {
+    grid-area: name;
+    font-size: var(--font-size-body);
+    white-space: nowrap;
+  }
+
+  .headerEnd {
+    grid-area: end;
+  }
+
+  .filters {
+    grid-area: filters;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+
+  .grid {
+    padding-top: calc(var(--space-8) + var(--space-6));
+  }
+
+  .edgeTop {
+    height: calc(var(--space-8) + var(--space-6));
+  }
+}

@@ -3,6 +3,16 @@
   Dark is the default theme. Set data-theme="light" on <html> for the light theme.
 */
 
+/* Layout sizes shared by more than one component (not design tokens). */
+:root {
+  /* The Archive link's width (home page): "How to walk" sits just to its left. */
+  --archive-link-width: 5rem;
+  /* Behind text that sits straight on the 3D scene (the name, Archive, How to walk), in place of a box. */
+  --overlay-text-shadow:
+    0 0 0.6rem color-mix(in oklch, var(--color-background) 85%, transparent),
+    0 1px 2px color-mix(in oklch, var(--color-background) 90%, transparent);
+}
+
 *,
 *::before,
 *::after {

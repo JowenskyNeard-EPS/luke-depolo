@@ -10,4 +10,44 @@
   font-size: var(--font-size-lead);
   font-weight: var(--font-weight-regular);
   letter-spacing: 0.02em;
+  text-shadow: var(--overlay-text-shadow);
+}
+
+/* Top right: every work at once. In the server HTML too. Plain text in the display font, like the artist's name;
+   a soft dark shadow keeps it readable over the bright street and stone. Its width is fixed so "How to walk"
+   (WalkGuide) can sit just to its left. */
+.archiveLink {
+  position: fixed;
+  z-index: 2;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: inline-block;
+  width: var(--archive-link-width);
+  min-height: 2.75rem;
+  color: var(--color-text);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-lead);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0.02em;
+  text-align: right;
+  text-decoration: none;
+  text-shadow: var(--overlay-text-shadow);
+}
+
+.archiveLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.archiveLink:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Phones and narrow tablets: the name and Archive drop to body size. */
+@media (max-width: 47.99rem) {
+  .artistName,
+  .archiveLink {
+    font-size: var(--font-size-body);
+  }
 }

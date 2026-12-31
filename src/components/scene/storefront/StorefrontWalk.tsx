@@ -83,8 +83,10 @@ export function StorefrontWalk({ input, onReady, onOpenWork, isWorkOpen }: Store
 
   // The street is on screen: the still fades out and the paintings start loading in the background.
   const [isStreetShown, setIsStreetShown] = useState(false);
+  const [paintingsStartTime, setPaintingsStartTime] = useState(0);
   const showStreet = useCallback(() => {
     setIsStreetShown(true);
+    setPaintingsStartTime(performance.now());
     onReady?.();
   }, [onReady]);
   const [readyPaintings, setReadyPaintings] = useState<ReadonlySet<string>>(new Set());
@@ -158,7 +160,13 @@ export function StorefrontWalk({ input, onReady, onOpenWork, isWorkOpen }: Store
           {isStreetShown &&
             storefrontPaintings.map((painting, index) => (
               <Suspense key={painting.slug} fallback={null}>
-                <StorefrontPainting painting={painting} onSelect={() => handlePaintingSelect(index)} />
+                <StorefrontPainting
+                  painting={painting}
+                  index={index}
+                  revealStartTime={paintingsStartTime}
+                  isMotionAllowed={isMotionAllowed}
+                  onSelect={() => handlePaintingSelect(index)}
+                />
                 <PaintingReadySignal slug={painting.slug} onReady={markPaintingReady} />
               </Suspense>
             ))}
@@ -181,6 +189,10 @@ export function StorefrontWalk({ input, onReady, onOpenWork, isWorkOpen }: Store
             <button type="button" className={controls.titleButton} onClick={() => onOpenWork(currentWork.slug)}>
               {currentWork.title}
               <span className="visually-hidden">, show details</span>
+              {/* Says the title opens the painting, on phones too, where nothing lights up under a pointer. */}
+              <span className={controls.viewTag} aria-hidden="true">
+                View
+              </span>
             </button>
           ) : (
             <span>{isEntryOpen ? "The door is open" : "Hanging the paintings"}</span>
